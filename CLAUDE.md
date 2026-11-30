@@ -1,6 +1,6 @@
-# Pak 'm! — bouwopdracht (v2, voor eigen gebruik op pakjesavond za 5 december)
+# Wie dobbelt wat? — bouwopdracht (v2, voor eigen gebruik op pakjesavond za 5 december)
 
-**Naam (30 nov):** de app heet **Pak 'm!** (technische naam `pak-m`: repo, Worker, pakket). "Pakjeskoorts" is de oude werknaam; de projectmap heet nog zo.
+**Naam (30 nov, definitief):** de app heet **Wie dobbelt wat?** (technische naam `wiedobbeltwat`: repo, Worker, pakket, domein wiedobbeltwat.nl). Ondertitel: "het dobbelspel voor pakjesavond". **"Pak 'm!"** is geen naam meer maar de kreet in het spel (groot in beeld als iemand steelt of een duel wint). Oude werknamen: Pakjeskoorts, Pak 'm!. De projectmap heet nog `pakjeskoorts`.
 
 Het Sinterklaas-dobbelspel, maar dan als app. De tv is de hub, telefoons zijn de controllers.
 De échte cadeaus liggen gewoon op tafel. **De kamer doet het werk, de app brengt de spanning**: de app is dobbelsteen, presentator, wekker en spelleider van de minigames, niet de boekhouder.
@@ -194,7 +194,7 @@ Vast staat al:
 - Nieuwe spelers snappen het zonder uitleg (getest bij 1 persoon die het spel niet kent).
 
 ## Verslaglegging (verplicht, zodat de projectleider in claude.ai meekijkt)
-- Werk in een **publieke** GitHub-repo `pak-m` (voorheen `pakjeskoorts`). Commit na elke afgeronde stap en push direct.
+- Werk in een **publieke** GitHub-repo `wiedobbeltwat` (voorheen `pakjeskoorts`, `pak-m`). Commit na elke afgeronde stap en push direct.
 - Geheimen (ElevenLabs-sleutel, Cloudflare-tokens) staan alleen in `.dev.vars` / omgevingsvariabelen en zitten in `.gitignore` vóór de eerste commit. Controleer `git status` vóór elke push. Nooit in de repo of in een commitbericht.
 - Houd `VOORTGANG.md` bij: per stap de datum, wat er af is, wat er nog niet werkt, welke keuzes je maakte en waarom, en open vragen voor Jordi. Nieuwste bovenaan.
 - Zet na elke gauntlet-ronde de screenshots (tv 1920×1080, telefoon 390×844) in `shots/` met een korte uitleg in VOORTGANG.md.

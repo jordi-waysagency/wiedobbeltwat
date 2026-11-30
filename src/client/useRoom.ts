@@ -5,7 +5,7 @@ import PartySocket from "partysocket";
 import type { ClientMessage, PlayerAction, PublicState, ServerMessage } from "../game";
 
 type Identity = { playerId: string; token: string };
-const key = (code: string) => `pakm:${code}`;
+const key = (code: string) => `wiedobbeltwat:${code}`;
 
 export function loadIdentity(code: string): Identity | null {
   try {

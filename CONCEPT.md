@@ -1,4 +1,4 @@
-# Pak 'm! — spelconcept v2 (voorstel)
+# Wie dobbelt wat? — spelconcept v2 (voorstel)
 
 ## Het nieuwe uitgangspunt: de kamer doet het werk, de app brengt de spanning
 
