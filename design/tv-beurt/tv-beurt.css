@@ -40,10 +40,7 @@ body { min-height: 100vh; overflow: hidden; }
 .dock { position: absolute; left: 50%; bottom: var(--zone-y); transform: translateX(-50%); display: flex; align-items: center; gap: var(--dock-ruimte); padding: var(--dock-rand); border-radius: calc(var(--icoon-hoek) + var(--dock-rand)); overflow: visible; list-style: none; margin: 0;
   background: var(--glas-helder); -webkit-backdrop-filter: blur(0.75rem) saturate(180%) brightness(1.08); backdrop-filter: blur(0.75rem) saturate(180%) brightness(1.08);
   box-shadow: inset 0 0 1.25rem var(--glas-licht-zacht), 0 1.5rem 3.5rem -1.5rem var(--glas-schaduw); }
-/* Liquid Glass: geen geschilderde rand, alleen licht op de dikke rand (sterk linksboven, zwak rechtsonder) */
-.dock::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 0.09375rem; pointer-events: none;
-  background: linear-gradient(140deg, var(--glas-licht) 0%, var(--glas-licht-zacht) 22%, transparent 45%, transparent 70%, var(--glas-licht-zacht) 100%);
-  -webkit-mask: linear-gradient(var(--color-ink) 0 0) content-box, linear-gradient(var(--color-ink) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--color-ink) 0 0) content-box exclude, linear-gradient(var(--color-ink) 0 0); }
+/* de lichtrand en breking tekent de Liquid Glass-engine; hier alleen vulling, binnengloed en schaduw */
 .dock::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(60% 140% at 12% -20%, var(--glas-licht) 0%, transparent 45%), radial-gradient(50% 120% at 95% 120%, var(--glas-licht-zacht) 0%, transparent 60%); mix-blend-mode: screen; }
 .dock { --icoon: 4.5rem; --icoon-hoek: 1.125rem; --dock-rand: 1.5rem; --dock-ruimte: 1rem; }
 .dock li { position: relative; display: grid; justify-items: center; }

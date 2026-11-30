@@ -1,0 +1,422 @@
+[
+  {
+    "id": "t01",
+    "kop": "Fanny Blankers-Koen wint vier keer olympisch goud",
+    "jaar": 1948,
+    "bron": "https://nl.wikipedia.org/wiki/Fanny_Blankers-Koen",
+    "categorie": "sport"
+  },
+  {
+    "id": "t02",
+    "kop": "Intocht van Sinterklaas voor het eerst op tv",
+    "jaar": 1952,
+    "bron": "https://nl.wikipedia.org/wiki/Sinterklaasintocht",
+    "categorie": "sinterklaas"
+  },
+  {
+    "id": "t03",
+    "kop": "Eerste boekje over Nijntje van Dick Bruna verschijnt",
+    "jaar": 1955,
+    "bron": "https://nl.wikipedia.org/wiki/Nijntje",
+    "categorie": "cultuur"
+  },
+  {
+    "id": "t04",
+    "kop": "Teddy Scholten wint het Songfestival met 'n Beetje",
+    "jaar": 1959,
+    "bron": "https://nl.wikipedia.org/wiki/Teddy_Scholten",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t05",
+    "kop": "The Beatles geven concert in een veilinghal in Blokker",
+    "jaar": 1964,
+    "bron": "https://nl.wikipedia.org/wiki/The_Beatles",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t06",
+    "kop": "Eerste mens zet voet op de maan",
+    "jaar": 1969,
+    "bron": "https://nl.wikipedia.org/wiki/Apollo_11",
+    "categorie": "nieuws"
+  },
+  {
+    "id": "t07",
+    "kop": "Oliecrisis: Nederland houdt autoloze zondagen",
+    "jaar": 1973,
+    "bron": "https://nl.wikipedia.org/wiki/Autovrije_dag",
+    "categorie": "nieuws"
+  },
+  {
+    "id": "t08",
+    "kop": "Oranje verliest WK-finale van West-Duitsland",
+    "jaar": 1974,
+    "bron": "https://nl.wikipedia.org/wiki/Wereldkampioenschap_voetbal_1974",
+    "categorie": "sport"
+  },
+  {
+    "id": "t09",
+    "kop": "Teach-In wint het Songfestival met 'Ding-a-dong'",
+    "jaar": 1975,
+    "bron": "https://nl.wikipedia.org/wiki/Dinge-dong",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t10",
+    "kop": "Sesamstraat voor het eerst op de Nederlandse tv",
+    "jaar": 1976,
+    "bron": "https://nl.wikipedia.org/wiki/Sesamstraat",
+    "categorie": "tv"
+  },
+  {
+    "id": "t11",
+    "kop": "Op pakjesavond: Kinderen voor Kinderen debuteert",
+    "jaar": 1980,
+    "bron": "https://nl.wikipedia.org/wiki/Kinderen_voor_Kinderen",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t12",
+    "kop": "Efteling opent achtbaan Python met loopings",
+    "jaar": 1981,
+    "bron": "https://nl.wikipedia.org/wiki/Python_(Efteling)",
+    "categorie": "cultuur"
+  },
+  {
+    "id": "t13",
+    "kop": "Wubbo Ockels is de eerste Nederlander in de ruimte",
+    "jaar": 1985,
+    "bron": "https://nl.wikipedia.org/wiki/Wubbo_Ockels",
+    "categorie": "nieuws"
+  },
+  {
+    "id": "t14",
+    "kop": "Eerste aflevering van Het Klokhuis op tv",
+    "jaar": 1988,
+    "bron": "https://nl.wikipedia.org/wiki/Het_Klokhuis",
+    "categorie": "tv"
+  },
+  {
+    "id": "t15",
+    "kop": "Oranje wint EK-finale van de Sovjet-Unie",
+    "jaar": 1988,
+    "bron": "https://en.wikipedia.org/wiki/UEFA_Euro_1988_final",
+    "categorie": "sport"
+  },
+  {
+    "id": "t16",
+    "kop": "Commerciële zender RTL-Véronique gaat de lucht in",
+    "jaar": 1989,
+    "bron": "https://nl.wikipedia.org/wiki/RTL_4",
+    "categorie": "tv"
+  },
+  {
+    "id": "t17",
+    "kop": "Eerste aflevering van Goede tijden, slechte tijden",
+    "jaar": 1990,
+    "bron": "https://nl.wikipedia.org/wiki/Goede_tijden,_slechte_tijden",
+    "categorie": "tv"
+  },
+  {
+    "id": "t18",
+    "kop": "Tim Berners-Lee zet het web open voor iedereen",
+    "jaar": 1991,
+    "bron": "https://nl.wikipedia.org/wiki/Tim_Berners-Lee",
+    "categorie": "tech"
+  },
+  {
+    "id": "t19",
+    "kop": "Euro Disneyland opent de deuren bij Parijs",
+    "jaar": 1992,
+    "bron": "https://nl.wikipedia.org/wiki/Disneyland_Park_(Parijs)",
+    "categorie": "cultuur"
+  },
+  {
+    "id": "t20",
+    "kop": "2 Unlimited scoort Europese superhit met 'No Limit'",
+    "jaar": 1993,
+    "bron": "https://nl.wikipedia.org/wiki/No_Limit_(2_Unlimited)",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t21",
+    "kop": "Efteling opent de Droomvlucht",
+    "jaar": 1993,
+    "bron": "https://nl.wikipedia.org/wiki/Droomvlucht_(darkride)",
+    "categorie": "cultuur"
+  },
+  {
+    "id": "t22",
+    "kop": "Marco Borsato brengt 'Dromen zijn bedrog' uit",
+    "jaar": 1994,
+    "bron": "https://nl.wikipedia.org/wiki/Dromen_zijn_bedrog",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t23",
+    "kop": "Disneyfilm De Leeuwenkoning komt uit",
+    "jaar": 1994,
+    "bron": "https://nl.wikipedia.org/wiki/The_Lion_King_(1994)",
+    "categorie": "cultuur"
+  },
+  {
+    "id": "t24",
+    "kop": "Ajax wint de Champions League in Wenen",
+    "jaar": 1995,
+    "bron": "https://en.wikipedia.org/wiki/1995_UEFA_Champions_League_final",
+    "categorie": "sport"
+  },
+  {
+    "id": "t25",
+    "kop": "Nieuwe tv-zender SBS6 begint met uitzenden",
+    "jaar": 1995,
+    "bron": "https://nl.wikipedia.org/wiki/SBS6",
+    "categorie": "tv"
+  },
+  {
+    "id": "t26",
+    "kop": "Spice Girls debuteren met de hit 'Wannabe'",
+    "jaar": 1996,
+    "bron": "https://en.wikipedia.org/wiki/Wannabe",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t27",
+    "kop": "Henk Angenent wint de Elfstedentocht",
+    "jaar": 1997,
+    "bron": "https://nl.wikipedia.org/wiki/Vijftiende_Elfstedentocht",
+    "categorie": "sport"
+  },
+  {
+    "id": "t28",
+    "kop": "Zoekmachine Google wordt een echt bedrijf",
+    "jaar": 1998,
+    "bron": "https://nl.wikipedia.org/wiki/Google_LLC",
+    "categorie": "tech"
+  },
+  {
+    "id": "t29",
+    "kop": "Big Brother: eerste bewoners trekken het huis in",
+    "jaar": 1999,
+    "bron": "https://nl.wikipedia.org/wiki/Big_Brother_(Nederland)",
+    "categorie": "tv"
+  },
+  {
+    "id": "t30",
+    "kop": "De Club van Sinterklaas voor het eerst op tv",
+    "jaar": 1999,
+    "bron": "https://nl.wikipedia.org/wiki/De_Club_van_Sinterklaas",
+    "categorie": "sinterklaas"
+  },
+  {
+    "id": "t31",
+    "kop": "Van den Hoogenband verslaat Popov: olympisch goud",
+    "jaar": 2000,
+    "bron": "https://en.wikipedia.org/wiki/Pieter_van_den_Hoogenband",
+    "categorie": "sport"
+  },
+  {
+    "id": "t32",
+    "kop": "Online encyclopedie Wikipedia gaat van start",
+    "jaar": 2001,
+    "bron": "https://nl.wikipedia.org/wiki/Wikipedia",
+    "categorie": "tech"
+  },
+  {
+    "id": "t33",
+    "kop": "Eerste uitzending van het Sinterklaasjournaal",
+    "jaar": 2001,
+    "bron": "https://nl.wikipedia.org/wiki/Sinterklaasjournaal",
+    "categorie": "sinterklaas"
+  },
+  {
+    "id": "t34",
+    "kop": "Dag gulden: we betalen voortaan met de euro",
+    "jaar": 2002,
+    "bron": "https://nl.wikipedia.org/wiki/Euro",
+    "categorie": "nieuws"
+  },
+  {
+    "id": "t35",
+    "kop": "Willem-Alexander en Máxima trouwen in Amsterdam",
+    "jaar": 2002,
+    "bron": "https://nl.wikipedia.org/wiki/M%C3%A1xima_Zorreguieta",
+    "categorie": "nieuws"
+  },
+  {
+    "id": "t36",
+    "kop": "Mark Zuckerberg start Facebook",
+    "jaar": 2004,
+    "bron": "https://nl.wikipedia.org/wiki/Facebook",
+    "categorie": "tech"
+  },
+  {
+    "id": "t37",
+    "kop": "Boer zoekt Vrouw voor het eerst op tv",
+    "jaar": 2004,
+    "bron": "https://nl.wikipedia.org/wiki/Boer_zoekt_vrouw_(Nederland)",
+    "categorie": "tv"
+  },
+  {
+    "id": "t38",
+    "kop": "Eerste filmpje op YouTube: 'Me at the zoo'",
+    "jaar": 2005,
+    "bron": "https://nl.wikipedia.org/wiki/YouTube",
+    "categorie": "tech"
+  },
+  {
+    "id": "t39",
+    "kop": "Eerste uitzending van De Wereld Draait Door",
+    "jaar": 2005,
+    "bron": "https://nl.wikipedia.org/wiki/De_Wereld_Draait_Door",
+    "categorie": "tv"
+  },
+  {
+    "id": "t40",
+    "kop": "Spelcomputer Wii met bewegingsbesturing in de winkel",
+    "jaar": 2006,
+    "bron": "https://nl.wikipedia.org/wiki/Wii",
+    "categorie": "tech"
+  },
+  {
+    "id": "t41",
+    "kop": "Ireen Wüst pakt in Turijn haar eerste olympisch goud",
+    "jaar": 2006,
+    "bron": "https://nl.wikipedia.org/wiki/Ireen_W%C3%BCst",
+    "categorie": "sport"
+  },
+  {
+    "id": "t42",
+    "kop": "Steve Jobs laat de eerste iPhone zien",
+    "jaar": 2007,
+    "bron": "https://nl.wikipedia.org/wiki/IPhone",
+    "categorie": "tech"
+  },
+  {
+    "id": "t43",
+    "kop": "Sinterklaas speelt mee in bioscoophit Alles is Liefde",
+    "jaar": 2007,
+    "bron": "https://nl.wikipedia.org/wiki/Alles_is_Liefde_(film)",
+    "categorie": "sinterklaas"
+  },
+  {
+    "id": "t44",
+    "kop": "Nieuwe Sintfilm: het Geheim van het Grote Boek",
+    "jaar": 2008,
+    "bron": "https://nl.wikipedia.org/wiki/Sinterklaas_en_het_Geheim_van_het_Grote_Boek",
+    "categorie": "sinterklaas"
+  },
+  {
+    "id": "t45",
+    "kop": "Berichtenapp WhatsApp verschijnt voor de iPhone",
+    "jaar": 2009,
+    "bron": "https://nl.wikipedia.org/wiki/WhatsApp",
+    "categorie": "tech"
+  },
+  {
+    "id": "t46",
+    "kop": "Fotoapp Instagram wordt gelanceerd",
+    "jaar": 2010,
+    "bron": "https://nl.wikipedia.org/wiki/Instagram",
+    "categorie": "tech"
+  },
+  {
+    "id": "t47",
+    "kop": "Efteling opent houten race-achtbaan Joris en de Draak",
+    "jaar": 2010,
+    "bron": "https://nl.wikipedia.org/wiki/Joris_en_de_Draak",
+    "categorie": "cultuur"
+  },
+  {
+    "id": "t48",
+    "kop": "Epke Zonderland wint olympisch goud aan de rekstok",
+    "jaar": 2012,
+    "bron": "https://nl.wikipedia.org/wiki/Epke_Zonderland",
+    "categorie": "sport"
+  },
+  {
+    "id": "t49",
+    "kop": "Gangnam Style van PSY gaat de hele wereld over",
+    "jaar": 2012,
+    "bron": "https://nl.wikipedia.org/wiki/Gangnam_Style",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t50",
+    "kop": "Willem-Alexander wordt koning der Nederlanden",
+    "jaar": 2013,
+    "bron": "https://nl.wikipedia.org/wiki/Willem-Alexander_der_Nederlanden",
+    "categorie": "nieuws"
+  },
+  {
+    "id": "t51",
+    "kop": "Van Persie scoort twee keer tegen Spanje op het WK",
+    "jaar": 2014,
+    "bron": "https://nl.wikipedia.org/wiki/Robin_van_Persie",
+    "categorie": "sport"
+  },
+  {
+    "id": "t52",
+    "kop": "Dafne Schippers wereldkampioen op de 200 meter",
+    "jaar": 2015,
+    "bron": "https://nl.wikipedia.org/wiki/Dafne_Schippers",
+    "categorie": "sport"
+  },
+  {
+    "id": "t53",
+    "kop": "Iedereen op straat op jacht met Pokémon GO",
+    "jaar": 2016,
+    "bron": "https://nl.wikipedia.org/wiki/Pok%C3%A9mon_GO",
+    "categorie": "tech"
+  },
+  {
+    "id": "t54",
+    "kop": "Oranje Leeuwinnen winnen het EK in eigen land",
+    "jaar": 2017,
+    "bron": "https://nl.wikipedia.org/wiki/Europees_kampioenschap_voetbal_vrouwen_2017",
+    "categorie": "sport"
+  },
+  {
+    "id": "t55",
+    "kop": "Computerspel Fortnite komt uit",
+    "jaar": 2017,
+    "bron": "https://nl.wikipedia.org/wiki/Fortnite",
+    "categorie": "tech"
+  },
+  {
+    "id": "t56",
+    "kop": "Duncan Laurence wint het Songfestival met 'Arcade'",
+    "jaar": 2019,
+    "bron": "https://nl.wikipedia.org/wiki/Arcade_(Duncan_Laurence)",
+    "categorie": "muziek"
+  },
+  {
+    "id": "t57",
+    "kop": "Max Verstappen wordt wereldkampioen Formule 1",
+    "jaar": 2021,
+    "bron": "https://nl.wikipedia.org/wiki/Max_Verstappen",
+    "categorie": "sport"
+  },
+  {
+    "id": "t58",
+    "kop": "Chatbot ChatGPT wordt gelanceerd",
+    "jaar": 2022,
+    "bron": "https://nl.wikipedia.org/wiki/ChatGPT",
+    "categorie": "tech"
+  },
+  {
+    "id": "t59",
+    "kop": "Femke Bol wereldkampioen op de 400 meter horden",
+    "jaar": 2023,
+    "bron": "https://nl.wikipedia.org/wiki/Femke_Broeders-Bol",
+    "categorie": "sport"
+  },
+  {
+    "id": "t60",
+    "kop": "Sifan Hassan wint de olympische marathon in Parijs",
+    "jaar": 2024,
+    "bron": "https://nl.wikipedia.org/wiki/Sifan_Hassan",
+    "categorie": "sport"
+  }
+]
