@@ -1,0 +1,30 @@
+/* Gedeelde basis voor tv en telefoon. Kleuren en maten komen uit tokens.css (DESIGN.md). */
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 0.1875rem solid var(--color-focus); outline-offset: 0.1875rem; }
+
+/* tv: 1rem = 16px op 1920 breed en schaalt mee met de tv. Zet class="tv" op <html> via TvApp. */
+html.tv { font-size: calc(100vw / 120); }
+
+/* het toneel: diepe gradiënt met een warme bundel; kleurt mee via data-toon="1..6" (tokens.css) */
+.toneel-veld { position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(40% 56% at 30% 54%, var(--color-paper-3) 0%, transparent 100%),
+  radial-gradient(90% 95% at 30% 50%, var(--color-paper-2) 0%, var(--color-paper) 100%); }
+
+/* glasoppervlak: vulling, binnengloed en schaduw. De breking en lichtrand tekent useGlas(). */
+.glas { position: relative; background: var(--glas-helder); -webkit-backdrop-filter: blur(1rem) saturate(170%); backdrop-filter: blur(1rem) saturate(170%);
+  box-shadow: inset 0 0 1.25rem var(--glas-licht-zacht), 0 1.5rem 3.5rem -1.5rem var(--glas-schaduw); }
+@media (prefers-reduced-transparency: reduce) { .glas { background: var(--color-paper-2); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* avatar: selfie of monogram, als app-icoon */
+.avatar { position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 25%;
+  background: linear-gradient(180deg, var(--mono-a), var(--mono-b)); color: var(--mono-ink); font-weight: 700; letter-spacing: 0.01em;
+  font-size: calc(var(--avatar-maat, 72px) * 0.42); box-shadow: inset 0 0.0625rem 0 var(--glas-licht-zacht); }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+@supports (corner-shape: squircle) { .avatar, .avatar img { border-radius: 31%; corner-shape: squircle; } }
+
+/* knop-feedback zoals emil-design-eng: direct indrukken */
+.druk { transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1); touch-action: manipulation; user-select: none; }
+.druk:active { transform: scale(0.96); }
+
+@media (prefers-reduced-motion: reduce) { .druk { transition: none; } }

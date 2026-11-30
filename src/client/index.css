@@ -1,2 +1,3 @@
 @import "tailwindcss";
-/* Kale placeholder. De visuele stijl volgt uit DESIGN.md (apart traject). */
+@import "./ui/tokens.css";
+@import "./ui/basis.css";
