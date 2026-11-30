@@ -1,0 +1,91 @@
+/* Hallmark · shape: app screen · genre: playful · theme: custom · idea: "de dobbelsteen ligt in een warme lichtbundel, wat je moet doen zweeft er als één glazen plaat naast" · vibe: "tvOS 26 op pakjesavond, warm, diep, groot"
+ * paper: per actie een diep kleurveld met een gloed achter de steen · accent: oklch(88% 0.13 168), één keer, op wie aan de beurt is · display: Albert Sans · body: Albert Sans
+ * nav: twee glazen capsules (ronde en stapel, spelers) in de tvOS-veilige zone · signature: de echte 3D-dobbelsteen in de lichtbundel · states: rollen, geland, minder beweging, minder transparantie
+ * axes: dark/grotesk-heavy/warm · posture: one-colour-field · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: R, glas trekt aandacht; daarom geen tegel in de plaat, geen lijnen, geen chips, en hiërarchie alleen via grootte en dekking */
+/* Hallmark · waive 29 · glas alleen op de informatielaag en de capsules, nooit glas op glas, dicht bij minder transparantie · Jordi koos Apple Liquid Glass als look (tvOS 26) */
+/* doorlopende hoeken (superellips) alleen op dichte vlakken: Chrome knipt glasvervaging nog niet mee met corner-shape */
+/* Hallmark · waive 39b · button.tegel is de dobbelsteen zelf, alleen een demo-trigger · op de echte tv is er geen bediening */
+@import url("./tokens.css");
+@import url("./base.css");
+
+html { font-size: calc(100vw / 120); background: var(--color-paper); }
+body { min-height: 100vh; overflow: hidden; }
+
+.toneel { --zone-y: 3.75rem; --zone-x: 5rem; position: relative; height: 100vh; color: var(--color-ink); isolation: isolate; background: var(--color-paper); }
+
+/* het toneel: diepe gradiënt met een warme bundel achter de steen; kleurt mee met de actie */
+.veld { position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(40% 56% at 30% 54%, var(--color-paper-3) 0%, transparent 100%),
+  radial-gradient(90% 95% at 30% 50%, var(--color-paper-2) 0%, var(--color-paper) 100%); }
+.veld.nieuw { opacity: 0; transition: opacity 320ms var(--ease-out); }
+.veld.nieuw.zichtbaar { opacity: 1; }
+
+/* Liquid Glass: alleen op de informatielaag */
+.glas { position: relative; background: var(--glas-vulling); -webkit-backdrop-filter: blur(1.5rem) saturate(170%); backdrop-filter: blur(1.5rem) saturate(170%);
+  box-shadow: inset 0 0.0625rem 0 var(--glas-licht), inset 0 -0.0625rem 0 var(--glas-licht-zacht), inset 0 0 0 0.0625rem var(--glas-rand), 0 2.5rem 5rem -2rem var(--glas-schaduw); overflow: hidden; }
+.glas::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 80% at 15% 0%, var(--glas-licht-zacht) 0%, transparent 55%); }
+.glas::after { content: ""; position: absolute; inset: -20% -60%; pointer-events: none; background: linear-gradient(100deg, transparent 40%, var(--glas-licht-zacht) 50%, transparent 60%); transform: translateX(-60%); opacity: 0; }
+.glas.glans::after { animation: glans 900ms var(--ease-out); }
+@keyframes glans { 0% { transform: translateX(-60%); opacity: 1; } 100% { transform: translateX(60%); opacity: 0; } }
+
+/* de stapel als meter, zoals een CarPlay-klok: alleen een ring en een getal (ronde 2: dezelfde plek wordt de wekker) */
+.meter { position: absolute; top: var(--zone-y); left: var(--zone-x); width: 8rem; height: 8rem; border-radius: 50%; display: grid; place-items: center; }
+.meter svg { position: absolute; inset: var(--space-sm); width: calc(100% - 2 * var(--space-sm)); height: calc(100% - 2 * var(--space-sm)); transform: rotate(-90deg); }
+.meter .spoor { stroke: var(--color-ink-16); }
+.meter .boog { stroke: var(--color-ink); transition: stroke-dashoffset 600ms var(--veer); }
+.meter b { position: relative; font-size: var(--tv-s); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* de spelers als Dock: iconen onderin het midden, wie aan de beurt is wordt vergroot */
+.dock { position: absolute; left: 50%; bottom: var(--zone-y); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-md) var(--space-xl); border-radius: var(--radius-pill); overflow: visible; list-style: none; margin: 0; }
+.dock li { position: relative; display: grid; justify-items: center; }
+.app { width: 5.5rem; height: 5.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 2.25rem; font-weight: 600; letter-spacing: 0.01em; color: var(--color-ink);
+  background: linear-gradient(180deg, var(--mono-a) 0%, var(--mono-b) 100%);
+  box-shadow: inset 0 0.0625rem 0 var(--glas-licht-zacht), 0 0.5rem 1rem -0.5rem var(--glas-schaduw);
+  transition: transform 500ms var(--veer), box-shadow var(--dur-long) var(--ease-out); }
+.app { position: relative; overflow: hidden; }
+.app img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.app:has(img)::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 0.0625rem var(--color-ink-16); }
+.dock li.sleep-hier .app { box-shadow: 0 0 0 0.25rem var(--color-paper), 0 0 0 0.5rem var(--color-ink); }
+.dock li[aria-current="true"] .app { transform: scale(1.12); box-shadow: 0 0 0 0.25rem var(--color-paper), 0 0 0 0.5rem var(--color-accent), 0 0.5rem 1rem -0.5rem var(--glas-schaduw); }
+.dock .naam { position: absolute; bottom: calc(100% + 2.5rem); padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); background: var(--glas-vulling); -webkit-backdrop-filter: blur(1.5rem) saturate(170%); backdrop-filter: blur(1.5rem) saturate(170%); box-shadow: inset 0 0 0 0.0625rem var(--glas-rand); font-size: var(--tv-s); font-weight: 700; white-space: nowrap; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-long) var(--veer); }
+.js .dock li:not([aria-current="true"]) .naam { opacity: 0; transform: translateY(0.5rem); }
+
+/* de steen: links, gecentreerd op de as van de plaat */
+.tegel { position: absolute; left: 0; top: 0; width: 62.5%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+.tegel canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform var(--dur-micro) var(--ease-out); }
+.tegel:active canvas { transform: scale(0.985); }
+.tegel:disabled { cursor: progress; }
+.tegel:disabled:active canvas { transform: none; }
+.tegel:focus-visible { outline: none; }
+.tegel:focus-visible::after { content: ""; position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 3rem; box-shadow: 0 0 0 0.25rem var(--color-focus); }
+.reserve { position: absolute; inset: 0; display: grid; place-items: center; font-size: 16rem; font-weight: 800; letter-spacing: var(--tracking-display); }
+.tegel.klaar .reserve { opacity: 0; }
+
+/* de plaat: vaste maat, één regel per rol, niets verspringt */
+.paneel { position: absolute; right: var(--zone-x); top: 46%; transform: translateY(-50%); width: 47rem; padding: var(--space-2xl); border-radius: var(--radius-card); }
+@supports (corner-shape: squircle) { .worp b { border-radius: 1.375rem; corner-shape: squircle; } }
+.regels { display: grid; }
+.koprij { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 4rem; }
+.worp { font-size: var(--tv-s); font-weight: 600; color: var(--color-ink-60); white-space: nowrap; }
+.worp { display: flex; align-items: center; gap: var(--space-md); }
+.worp b { display: inline-grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 1rem; background: var(--color-ink); color: var(--color-paper); font-size: 2.25rem; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 0.5rem 1rem -0.375rem var(--glas-schaduw); }
+.icoon { flex: none; width: 4rem; height: 4rem; display: grid; place-items: center; color: var(--color-ink-72); }
+.icoon svg { width: 3rem; height: 3rem; }
+.titel { margin-top: var(--space-md); font-size: var(--tv-l); line-height: 1; font-weight: 800; letter-spacing: var(--tracking-display); white-space: nowrap; }
+.uitleg { margin-top: var(--space-md); font-size: var(--tv-s); line-height: 1.2; font-weight: 600; color: var(--color-ink-72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.straks { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 0.125rem solid var(--color-rule); font-size: var(--tv-s); line-height: 1.2; font-weight: 600; color: var(--color-ink-40); white-space: nowrap; }
+.straks b { color: var(--color-ink-72); font-weight: 700; }
+
+.regels.wissel { animation: wissel 520ms var(--veer); }
+@keyframes wissel { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .regels.wissel { animation: zacht 200ms ease; }
+  @keyframes zacht { from { opacity: 0.4; } to { opacity: 1; } }
+  .glas.glans::after { animation: none; }
+  .app, .dock .naam, .meter .boog { transition: opacity 200ms ease; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glas { background: var(--color-paper-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

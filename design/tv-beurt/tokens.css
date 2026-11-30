@@ -22,7 +22,15 @@
 
   /* glas: neutraal, de kleur komt van wat erachter ligt */
   --glas-vulling: oklch(98% 0.01 60 / 0.10); --glas-rand: oklch(98% 0.01 60 / 0.22); --glas-licht: oklch(99% 0.01 80 / 0.62); --glas-licht-zacht: oklch(99% 0.01 80 / 0.16); --glas-schaduw: oklch(10% 0.04 20 / 0.42);
-  --mono-a: oklch(74% 0.012 265); --mono-b: oklch(58% 0.014 265);
+  --glas-helder: oklch(98% 0.01 60 / 0.04);
+  --mono-a: oklch(74% 0.012 265); --mono-b: oklch(58% 0.014 265); --mono-ink: oklch(98.5% 0.006 70);
+  /* monogramtinten: zacht, één kleur per verloop, donkere initiaal in dezelfde kleur */
+  --tint-1-a: oklch(86% 0.08 32); --tint-1-b: oklch(74% 0.12 30); --tint-1-ink: oklch(34% 0.09 30);
+  --tint-2-a: oklch(90% 0.07 62); --tint-2-b: oklch(80% 0.11 58); --tint-2-ink: oklch(36% 0.08 55);
+  --tint-3-a: oklch(93% 0.08 92); --tint-3-b: oklch(84% 0.12 86); --tint-3-ink: oklch(38% 0.08 80);
+  --tint-4-a: oklch(88% 0.06 145); --tint-4-b: oklch(76% 0.09 150); --tint-4-ink: oklch(34% 0.07 150);
+  --tint-5-a: oklch(87% 0.07 355); --tint-5-b: oklch(75% 0.11 0); --tint-5-ink: oklch(36% 0.09 0);
+  --tint-6-a: oklch(86% 0.06 300); --tint-6-b: oklch(74% 0.09 295); --tint-6-ink: oklch(34% 0.08 295);
   --speler-1: oklch(64% 0.14 40); --speler-2: oklch(62% 0.12 150); --speler-3: oklch(62% 0.13 250); --speler-4: oklch(66% 0.14 330); --speler-5: oklch(72% 0.12 85); --speler-6: oklch(60% 0.12 200);
 }
 /* toneel per actie: diep, midden, gloed achter de steen */

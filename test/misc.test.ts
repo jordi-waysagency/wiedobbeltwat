@@ -31,6 +31,7 @@ describe("protocol", () => {
     expect(parseClientMessage(JSON.stringify({ t: "act", action: { type: "tick" } }))).toBeNull();
     expect(parseClientMessage(JSON.stringify({ t: "act", action: { type: "addPlayer" } }))).toBeNull();
     expect(parseClientMessage(JSON.stringify({ t: "act", action: { type: "presence" } }))).toBeNull();
+    expect(parseClientMessage(JSON.stringify({ t: "act", action: { type: "setPhoto", playerId: "x", version: 1 } }))).toBeNull();
     const m = parseClientMessage(JSON.stringify({ t: "act", action: { type: "roll", by: "iemand-anders" } }));
     expect(m).toEqual({ t: "act", action: { type: "roll" }, rid: undefined });
     expect(parseClientMessage("geen json")).toBeNull();

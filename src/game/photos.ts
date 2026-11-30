@@ -2,7 +2,7 @@
 // De JPEG staat alleen in de SQLite van de kamer-DO; de state kent alleen een versienummer.
 // Deze module is puur (geen Workers-API's), zodat upload-regels en opruimen zonder netwerk te testen zijn.
 
-import { verifyPlayer, type Action } from "./engine";
+import { nextDeadline, verifyPlayer, type Action } from "./engine";
 import type { GameState, PlayerId } from "./types";
 
 export const PHOTO = {
@@ -104,4 +104,21 @@ export function purgeAt(state: GameState | null): number | null {
 export function shouldPurge(state: GameState | null, now: number): boolean {
   const at = purgeAt(state);
   return at !== null && now >= at;
+}
+
+/**
+ * Wat het DO-alarm doet. purged=true: alle foto's zijn gewist en de DO moet de rest van de opslag wissen
+ * (deleteAll) en zichzelf leeg zetten. purged=false: gewoon een tick van de spelklok.
+ */
+export function runRetention(state: GameState | null, store: PhotoStore, now: number): { purged: boolean } {
+  if (!shouldPurge(state, now)) return { purged: false };
+  store.clear();
+  return { purged: true };
+}
+
+/** Tijdstip waarop het (enige) DO-alarm moet afgaan: eerstvolgende speldeadline of het opruimen. */
+export function alarmAt(state: GameState | null): number | null {
+  if (!state) return null;
+  const c = [nextDeadline(state), purgeAt(state)].filter((x): x is number => x !== null);
+  return c.length ? Math.min(...c) : null;
 }

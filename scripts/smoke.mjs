@@ -38,6 +38,19 @@ const up = players.find((p) => p.id === tvState.up);
 up.ws.send(JSON.stringify({ t: "act", action: { type: "roll" } }));
 await wait(400);
 console.log("phase", tvState.phase, "lastRoll", tvState.lastRoll?.value, "pile", tvState.pile, "up now", tvState.up);
+// DO-alarm: na 20 s niet gooien zet de server "stalled" (wachttijd via setAlarm → onAlarm → tick → broadcast)
+console.log("wacht 21 s op de wachttijd-vlag…");
+await wait(21_000);
+console.log("stalled via DO-alarm:", tvState.stalled === true);
+// spelleider haalt de foto weg → blob weg uit SQLite
+host.ws.send(JSON.stringify({ t: "act", action: { type: "removePhoto", playerId: players[0].id } }));
+await wait(400);
+console.log("foto na verwijderen", (await fetch(`${base}/foto/${code}/${players[0].id}?v=${v}`)).status, "photoVersion", tvState.players.find((p) => p.id === players[0].id).photoVersion);
+// spelleider verwijdert een speler → die telefoon krijgt unknownPlayer
+const victim = players.find((p) => p.id !== host.id && p.id !== up.id);
+victim.ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.t === "unknownPlayer") console.log("verwijderde speler kreeg unknownPlayer"); };
+host.ws.send(JSON.stringify({ t: "act", action: { type: "removePlayer", playerId: victim.id } }));
+await wait(400);
 // reconnect same seat
 up.ws.close();
 await wait(300);

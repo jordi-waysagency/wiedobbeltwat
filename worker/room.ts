@@ -4,7 +4,6 @@ import { Server, type Connection, type WSMessage } from "partyserver";
 import {
   createGame,
   cryptoRng,
-  nextDeadline,
   parseClientMessage,
   project,
   randomString,
@@ -14,7 +13,7 @@ import {
   type GameState,
   type ServerMessage,
 } from "../src/game";
-import { purgeAt, readPhoto, shouldPurge, syncPhotos, uploadPhoto, type PhotoStore, type StoredPhoto } from "../src/game/photos";
+import { alarmAt, readPhoto, runRetention, syncPhotos, uploadPhoto, type PhotoStore, type StoredPhoto } from "../src/game/photos";
 
 /** Foto's in de SQLite van deze kamer. Nooit loggen. */
 class SqlPhotoStore implements PhotoStore {
@@ -65,9 +64,9 @@ export class Room extends Server<Env> {
     if (!this.game) return;
     await this.ctx.storage.put(STORAGE_KEY, this.game);
     // Wekker, spel-timers, wachttijden én het opruimen (24 u) draaien op één DO-alarm: overleeft hibernation.
-    const c = [nextDeadline(this.game), purgeAt(this.game)].filter((x): x is number => x !== null);
-    if (c.length === 0) await this.ctx.storage.deleteAlarm();
-    else await this.ctx.storage.setAlarm(Math.min(...c));
+    const at = alarmAt(this.game);
+    if (at === null) await this.ctx.storage.deleteAlarm();
+    else await this.ctx.storage.setAlarm(at);
   }
 
   /** RPC vanuit de worker bij "Nieuw spel". true = kamer is nu van jou. */
@@ -157,9 +156,8 @@ export class Room extends Server<Env> {
 
   async onAlarm() {
     const g = await this.load();
-    if (shouldPurge(g, Date.now())) {
+    if (runRetention(g, this.photos, Date.now()).purged) {
       // Privacy: 24 uur na het einde gaat alles weg, ook de foto's. De code is daarna weer vrij.
-      this.photos.clear();
       await this.ctx.storage.deleteAlarm();
       await this.ctx.storage.deleteAll();
       this._photos = null;
@@ -190,6 +188,11 @@ export class Room extends Server<Env> {
   private sendState(c: Connection) {
     const st = c.state as ConnState;
     if (!st || !this.game) return;
+    if (st.role === "player" && !this.game.players[st.playerId]) {
+      // Door de spelleider verwijderd: telefoon terug naar "meedoen".
+      c.setState(null);
+      return this.send(c, { t: "unknownPlayer" });
+    }
     const state = project(this.game, st.role === "tv" ? { kind: "tv" } : { kind: "player", id: st.playerId });
     this.send(c, { t: "state", state });
   }

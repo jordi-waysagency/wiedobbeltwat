@@ -56,11 +56,14 @@ Nieuwste bovenaan.
     - na elke tick ligt de volgende deadline in de toekomst (geen alarm-hot-loop);
     - elk spel eindigt.
   - **Lek-controle (differentieel)**: verander alleen een geheim (eindtijd, token, andermans kaarten, woorden, stemmen, schattingen, jaartallen) en controleer dat wat tv en spelers zien byte-voor-byte gelijk blijft. Dat gebeurt binnen de fuzz op steekproefstappen en in gerichte tests.
-  - **Gerichte tests** voor elke regel (`test/engine.test.ts`), elk spel (`test/minigames.test.ts`) en de foto's (`test/photos.test.ts`): upload door een andere speler wordt geweigerd; te groot of het verkeerde type wordt geweigerd; de projectie bevat geen fotodata; verwijderen en opruimen werken.
+  - **Gerichte tests** voor elke regel (`test/engine.test.ts`), elk spel (`test/minigames.test.ts`) en de foto's (`test/photos.test.ts`): upload door een andere speler wordt geweigerd; te groot of het verkeerde type wordt geweigerd; de projectie bevat geen fotodata; verwijderen werkt; opruimen wordt getest via `runRetention`, dezelfde functie die het DO-alarm aanroept: 1 ms vóór de deadline blijft de foto staan, op de deadline is alles weg. Verder: het alarm staat na het einde precies op einde + 24 uur.
 - **Rooktest tegen de echte Worker + DO** (lokale workerd via `npm run dev`, `node scripts/smoke.mjs <poort>`):
   - kamer maken, tv plus 3 telefoons, spelleider = eerste;
   - foto: andere speler 401, png 415, goed 200; ophalen 200 als `image/jpeg` met een immutable cache;
-  - starten, gooien, herladen met token naar dezelfde plek; een fout token geeft `unknownPlayer`.
+  - starten, gooien, herladen met token naar dezelfde plek; een fout token geeft `unknownPlayer`;
+  - **DO-alarm echt afgegaan**: na 21 s niet gooien zet de server `stalled` (setAlarm → onAlarm → tick → broadcast);
+  - de spelleider haalt een foto weg → `GET` geeft 404 (echte SQLite);
+  - een verwijderde speler krijgt `unknownPlayer` en gaat terug naar "meedoen".
 
 ### Wat nog niet werkt of nog niet gedaan is
 - **Alle schermen** (tv en telefoon) zijn nog kale placeholders. Ook QR, geluid, Wake Lock en het monogram/foto-voorbeeld moeten nog gebouwd worden.
@@ -68,10 +71,11 @@ Nieuwste bovenaan.
 - **Hete Pakje**: niet gebouwd (was "alleen als alles groen is"; bewust niet aan begonnen).
 - De DO zelf heeft geen geautomatiseerde test, alleen de handmatige rooktest hierboven. Alle logica die erin zit (reduce, projectie, upload-regels, opruimen) is wel puur getest.
 - In de lokale dev-server geeft een foto > 60 kB een 500 in plaats van 413. De Worker antwoordt wel 413 (gezien in de trace); de vite-dev-proxy struikelt over het vroege antwoord. Dit hoort in productie niet te gebeuren; daar is het nog niet getest.
+- Een upload zonder `Content-Length` wordt eerst helemaal ingelezen en daarna pas op 60 kB gecontroleerd. Voor een familiespel is dat acceptabel; Cloudflare begrenst de body zelf ook.
 - Nog niet geïnstalleerd (pas nodig bij de schermen): `motion`, Base UI, Sonner, NumberFlow, `cva`, de QR-bibliotheek.
 
 ### Afwijkingen van CLAUDE.md (en waarom)
-- **Geen git-repo, geen commits/push en niet gedeployed.** CLAUDE.md vraagt een publieke repo en een kaal skelet live op maandag. Mijn opdracht verbood git init, deployen, `wrangler login` en accounts aanmaken. Alles staat klaar: `npm run deploy` (vraagt om een Cloudflare-login) en `npm run deploy:dry` (werkt zonder).
+- **Niet zelf gecommit of gepusht en niet gedeployed.** CLAUDE.md vraagt een publieke repo en een kaal skelet live op maandag. Mijn opdracht verbood git, deployen, `wrangler login` en accounts aanmaken. De repo is inmiddels door de coördinator aangemaakt, en die commit en pusht na controle. `content/` in de projectroot (de definitieve lijsten van andere agents) heb ik niet aangeraakt. Alles staat klaar: `npm run deploy` (vraagt om een Cloudflare-login) en `npm run deploy:dry` (werkt zonder).
 - De oude v1-tekst (`CLAUDE.oud.md` en de v1-CLAUDE.md in de map erboven) is **niet** gevolgd: geen tellingen per speler, geen "Snelste vinger". Leidend is `pakjeskoorts/CLAUDE.md` (v2).
 - TypeScript 7 (nieuwste) wordt gebruikt; geen problemen gezien.
 

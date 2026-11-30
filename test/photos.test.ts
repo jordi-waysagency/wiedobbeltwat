@@ -1,7 +1,7 @@
 // Selfie als avatar: upload-regels, projectie zonder fotodata, verwijderen en opruimen na 24 uur.
 import { describe, expect, it } from "vitest";
 import { project } from "../src/game";
-import { MemoryPhotoStore, PHOTO, purgeAt, readPhoto, shouldPurge, syncPhotos, uploadPhoto } from "../src/game/photos";
+import { alarmAt, MemoryPhotoStore, PHOTO, purgeAt, readPhoto, runRetention, syncPhotos, uploadPhoto } from "../src/game/photos";
 import { startedSim, toRound2 } from "./util";
 
 /** Nep-JPEG: juiste kop (FF D8 FF) + opvulling. */
@@ -111,18 +111,23 @@ describe("opruimen", () => {
     expect(sim.state.phase).toBe("end");
     const end = sim.state.endedAt!;
     expect(purgeAt(sim.state)).toBe(end + PHOTO.retentionMs);
-    expect(shouldPurge(sim.state, end + PHOTO.retentionMs - 1)).toBe(false);
-    expect(shouldPurge(sim.state, end + PHOTO.retentionMs)).toBe(true);
+    // Het DO-alarm staat na het einde precies op het opruimmoment (geen speldeadlines meer).
+    expect(alarmAt(sim.state)).toBe(end + PHOTO.retentionMs);
     // Na afloop: upload niet meer mogelijk.
     expect(uploadPhoto(sim.state, store, { playerId: "p2", token: token("p2"), contentType: "image/jpeg", bytes: jpeg() }, sim.now)).toMatchObject({ ok: false });
-    // Wat de DO bij het alarm doet: alles leeg.
-    store.clear();
+    // Eén ms te vroeg: niets weg, gewoon een tick.
+    expect(runRetention(sim.state, store, end + PHOTO.retentionMs - 1)).toEqual({ purged: false });
+    expect(store.ids()).toEqual(["p2"]);
+    // Op het moment zelf: foto's weg, DO wist daarna de rest (deleteAll).
+    expect(runRetention(sim.state, store, end + PHOTO.retentionMs)).toEqual({ purged: true });
     expect(store.ids()).toEqual([]);
-    expect(readPhoto(null, store, "p2")).toBeNull();
+    expect(readPhoto(sim.state, store, "p2")).toBeNull();
   });
   it("verlaten kamer (geen einde): 24 uur na de laatste menselijke actie, ticks tellen niet", () => {
     const { sim } = startedSim(4);
     const last = sim.state.lastActiveAt;
+    // Tijdens het spel gaat het alarm eerst af voor de spelklok (wachttijd 20 s), niet voor het opruimen.
+    expect(alarmAt(sim.state)!).toBeLessThan(purgeAt(sim.state)!);
     sim.advance(3 * 60_000); // alleen klok-ticks
     expect(sim.state.lastActiveAt).toBe(last);
     expect(purgeAt(sim.state)).toBe(last + PHOTO.retentionMs);

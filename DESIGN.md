@@ -17,13 +17,18 @@ Werkdocument voor de visuele richting. Dit is nog geen vergrendeld systeem: de w
 - Korte teksten ("Naar rechts", "Pak er één") en vaste maten: niets verspringt bij een nieuwe worp.
 - Icoon van de actie klein rechtsboven in de plaat, op één lijn met "… gooide".
 - Stapel als ronde meter zoals in CarPlay, alleen het getal.
-- Spelers onderin het midden.
+- Spelers onderin het midden in een Liquid Glass-balk zoals de iOS 26-dockbalk: afgeronde rechthoek, iriserende warme rand (roze, goud, wit; geen cyaan), lichtvlek linksboven, echte breking aan de rand (Chromium).
+- Spelericonen als app-iconen: afgerond vierkant (superellips waar het kan), 72 px, selfie of grijs monogram; binnenrand 24 px, tussenruimte 16 px; balkhoek = icoonhoek + binnenrand.
+- Wie aan de beurt is: stip onder het icoon + glazen naamlabel erboven. Geen ring, niet vergroten.
 
 ## Nee (afgekeurd)
 - Een vlak kleurveld zonder glas (Sing-letterlijk): "de Apple-look is weg".
 - Een icoontegel midden in een kaart, kaart-met-tegel-titel-lijn-voettekst als geheel.
 - Gekleurde vierkantjes met een letter als spelers ("cheap").
 - Dock-vergroting met opgetilde buren.
+- Een ring rond het actieve icoon (volgt de icoonvorm niet).
+- Ronde monogrammen in een pilvormige balk.
+- Te grote iconen met te weinig ruimte tot de balkrand.
 - Superellips-hoeken (`corner-shape`) op glas: breekt de vervaging in Chrome.
 - Bordspel-karton/knipwerk-stijl en de eerste "Apple"-poging (`stijlvoorbeeld.html`).
 - "Ronde 1" + "23 op de stapel" als tekst: te druk.

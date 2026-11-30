@@ -37,17 +37,36 @@ body { min-height: 100vh; overflow: hidden; }
 .meter b { position: relative; font-size: var(--tv-s); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
 /* de spelers als Dock: iconen onderin het midden, wie aan de beurt is wordt vergroot */
-.dock { position: absolute; left: 50%; bottom: var(--zone-y); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-md) var(--space-xl); border-radius: var(--radius-pill); overflow: visible; list-style: none; margin: 0; }
+.dock { position: absolute; left: 50%; bottom: var(--zone-y); transform: translateX(-50%); display: flex; align-items: center; gap: var(--dock-ruimte); padding: var(--dock-rand); border-radius: calc(var(--icoon-hoek) + var(--dock-rand)); overflow: visible; list-style: none; margin: 0;
+  background: var(--glas-helder); -webkit-backdrop-filter: blur(0.75rem) saturate(180%) brightness(1.08); backdrop-filter: blur(0.75rem) saturate(180%) brightness(1.08);
+  box-shadow: inset 0 0 1.25rem var(--glas-licht-zacht), 0 1.5rem 3.5rem -1.5rem var(--glas-schaduw); }
+/* Liquid Glass: geen geschilderde rand, alleen licht op de dikke rand (sterk linksboven, zwak rechtsonder) */
+.dock::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 0.09375rem; pointer-events: none;
+  background: linear-gradient(140deg, var(--glas-licht) 0%, var(--glas-licht-zacht) 22%, transparent 45%, transparent 70%, var(--glas-licht-zacht) 100%);
+  -webkit-mask: linear-gradient(var(--color-ink) 0 0) content-box, linear-gradient(var(--color-ink) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--color-ink) 0 0) content-box exclude, linear-gradient(var(--color-ink) 0 0); }
+.dock::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(60% 140% at 12% -20%, var(--glas-licht) 0%, transparent 45%), radial-gradient(50% 120% at 95% 120%, var(--glas-licht-zacht) 0%, transparent 60%); mix-blend-mode: screen; }
+.dock { --icoon: 4.5rem; --icoon-hoek: 1.125rem; --dock-rand: 1.5rem; --dock-ruimte: 1rem; }
 .dock li { position: relative; display: grid; justify-items: center; }
-.app { width: 5.5rem; height: 5.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 2.25rem; font-weight: 600; letter-spacing: 0.01em; color: var(--color-ink);
+/* wie aan de beurt is: een stip onder het icoon, zoals het Dock, plus het naamlabel */
+.dock li::after { content: ""; position: absolute; bottom: calc(var(--dock-rand) / -2 - 0.25rem); width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-ink); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.dock li[aria-current="true"]::after { opacity: 1; }
+.app { width: var(--icoon); height: var(--icoon); border-radius: var(--icoon-hoek); display: grid; place-items: center; font-size: 1.875rem; font-weight: 700; letter-spacing: 0.01em; color: var(--mono-ink);
   background: linear-gradient(180deg, var(--mono-a) 0%, var(--mono-b) 100%);
+/* zonder foto: een vrolijke tint per speler (in het spel op volgorde van meedoen) */
+}
+.dock li:nth-child(6n + 1) .app { --mono-a: var(--tint-1-a); --mono-b: var(--tint-1-b); --mono-ink: var(--tint-1-ink); }
+.dock li:nth-child(6n + 2) .app { --mono-a: var(--tint-2-a); --mono-b: var(--tint-2-b); --mono-ink: var(--tint-2-ink); }
+.dock li:nth-child(6n + 3) .app { --mono-a: var(--tint-3-a); --mono-b: var(--tint-3-b); --mono-ink: var(--tint-3-ink); }
+.dock li:nth-child(6n + 4) .app { --mono-a: var(--tint-4-a); --mono-b: var(--tint-4-b); --mono-ink: var(--tint-4-ink); }
+.dock li:nth-child(6n + 5) .app { --mono-a: var(--tint-5-a); --mono-b: var(--tint-5-b); --mono-ink: var(--tint-5-ink); }
+.dock li:nth-child(6n + 6) .app { --mono-a: var(--tint-6-a); --mono-b: var(--tint-6-b); --mono-ink: var(--tint-6-ink); }
+.app {
   box-shadow: inset 0 0.0625rem 0 var(--glas-licht-zacht), 0 0.5rem 1rem -0.5rem var(--glas-schaduw);
   transition: transform 500ms var(--veer), box-shadow var(--dur-long) var(--ease-out); }
 .app { position: relative; overflow: hidden; }
-.app img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.app:has(img)::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 0.0625rem var(--color-ink-16); }
-.dock li.sleep-hier .app { box-shadow: 0 0 0 0.25rem var(--color-paper), 0 0 0 0.5rem var(--color-ink); }
-.dock li[aria-current="true"] .app { transform: scale(1.12); box-shadow: 0 0 0 0.25rem var(--color-paper), 0 0 0 0.5rem var(--color-accent), 0 0.5rem 1rem -0.5rem var(--glas-schaduw); }
+.app img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.app:has(img)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0.0625rem var(--color-ink-16); }
+.dock li.sleep-hier .app { outline: 0.25rem solid var(--color-ink); outline-offset: 0.25rem; }
 .dock .naam { position: absolute; bottom: calc(100% + 2.5rem); padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); background: var(--glas-vulling); -webkit-backdrop-filter: blur(1.5rem) saturate(170%); backdrop-filter: blur(1.5rem) saturate(170%); box-shadow: inset 0 0 0 0.0625rem var(--glas-rand); font-size: var(--tv-s); font-weight: 700; white-space: nowrap; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-long) var(--veer); }
 .js .dock li:not([aria-current="true"]) .naam { opacity: 0; transform: translateY(0.5rem); }
 
@@ -64,7 +83,7 @@ body { min-height: 100vh; overflow: hidden; }
 
 /* de plaat: vaste maat, één regel per rol, niets verspringt */
 .paneel { position: absolute; right: var(--zone-x); top: 46%; transform: translateY(-50%); width: 47rem; padding: var(--space-2xl); border-radius: var(--radius-card); }
-@supports (corner-shape: squircle) { .worp b { border-radius: 1.375rem; corner-shape: squircle; } }
+@supports (corner-shape: squircle) { .dock { --icoon-hoek: 1.4rem; } .app, .app img, .app::after { corner-shape: squircle; } .worp b { border-radius: 1.375rem; corner-shape: squircle; } }
 .regels { display: grid; }
 .koprij { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 4rem; }
 .worp { font-size: var(--tv-s); font-weight: 600; color: var(--color-ink-60); white-space: nowrap; }

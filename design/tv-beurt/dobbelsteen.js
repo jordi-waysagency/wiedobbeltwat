@@ -127,6 +127,49 @@ function rol(worp, geland) {
   })(start);
 }
 
+// ---------- Liquid Glass: breking aan de dikke rand (Chromium; elders blijft het bij vervaging) ----------
+const chromium = !!navigator.userAgentData?.brands?.some((b) => /Chromium/.test(b.brand));
+function sdfRond(x, y, w, h, r) {
+  const qx = Math.abs(x - w / 2) - (w / 2 - r), qy = Math.abs(y - h / 2) - (h / 2 - r);
+  return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r;
+}
+let glasNr = 0;
+function maakBreking(el) {
+  if (!chromium || matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+  const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+  const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+  const band = Math.min(r * 1.1, 52), c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d"), img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const d = -sdfRond(x + 0.5, y + 0.5, w, h, r), i = (y * w + x) * 4;
+    let dx = 0, dy = 0;
+    if (d > 0 && d < band) {
+      const nx = sdfRond(x + 1.5, y + 0.5, w, h, r) - sdfRond(x - 0.5, y + 0.5, w, h, r);
+      const ny = sdfRond(x + 0.5, y + 1.5, w, h, r) - sdfRond(x + 0.5, y - 0.5, w, h, r);
+      const l = Math.hypot(nx, ny) || 1, k = Math.pow(1 - d / band, 2);
+      dx = (nx / l) * k; dy = (ny / l) * k;
+    }
+    img.data[i] = 128 + dx * 127; img.data[i + 1] = 128 + dy * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const id = "breking-" + glasNr++, ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true");
+  svg.style.position = "absolute";
+  const s = Math.round(band * 1.3);
+  const kanaal = (k, schaal, m) => '<feDisplacementMap in="SourceGraphic" in2="kaart" scale="' + schaal + '" xChannelSelector="R" yChannelSelector="G" result="d' + k + '"/><feColorMatrix in="d' + k + '" type="matrix" values="' + m + '" result="c' + k + '"/>';
+  // licht breekt aan de rand, en elke kleur net iets anders: de subtiele kleurschifting van echt glas
+  svg.innerHTML = '<filter id="' + id + '" x="0" y="0" width="' + w + '" height="' + h + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="' + c.toDataURL() + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="kaart"/>'
+    + kanaal("r", Math.round(s * 1.12), "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")
+    + kanaal("g", s, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")
+    + kanaal("b", Math.round(s * 0.88), "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")
+    + '<feComposite in="cr" in2="cg" operator="arithmetic" k2="1" k3="1" result="rg"/><feComposite in="rg" in2="cb" operator="arithmetic" k2="1" k3="1"/></filter>';
+  document.body.append(svg);
+  el.style.backdropFilter = "url(#" + id + ") " + getComputedStyle(el).backdropFilter;
+}
+document.fonts.ready.then(() => document.querySelectorAll("[data-breking]").forEach(maakBreking));
+
 // ---------- de beurt (demo; in het echte spel komt dit van de server) ----------
 const spelers = [["Opa", 1], ["Fleur", 2], ["Daan", 3], ["Mila", 4], ["Jordi", 5], ["Oma", 6]];
 const pad = {
