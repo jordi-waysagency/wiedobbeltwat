@@ -20,8 +20,8 @@ export const ZINNEN = {
   start: "Iedereen klaar? Daar gaan we!",
   // ronde 1 (worp 1–6)
   r1_1: "Pak er één van de stapel!",
-  r1_2: "Iedereen... naar links!",
-  r1_3: "Steel er één! Bij wie je maar wilt.",
+  r1_2: "Iedereen, naar links!",
+  r1_3: "Steel er eentje! Bij wie je maar wilt!",
   r1_4: "Iedereen... naar rechts!",
   r1_5: "Geef er één aan wie de minste heeft!",
   r1_6: "Pak er één, en maak hem meteen open!",
@@ -29,7 +29,7 @@ export const ZINNEN = {
   r2_1: "De volgorde draait om!",
   r2_2: "Geef een pakje aan een ander!",
   r2_3: "Pak er één weg, bij iemand anders!",
-  r2_4: "Duel!",
+  r2_4: "Du-el!", // zo gespeld, anders zegt de stem het Engelse "dual"
   r2_5: "Ruilen maar!",
   r2_6: "Iedereen... alles naar links!",
   // momenten
@@ -37,7 +37,7 @@ export const ZINNEN = {
   joker: "Joker!",
   pietenpauze: "Pietenpauze! Pak je telefoon!",
   duel_intro: "Het is tijd voor een duel!",
-  pak_m: "Pak 'm!",
+  pak_m: "En... pak hem dan!", // "Pak 'm!" klinkt bij deze stem als het Engelse "pack 'em"
   uitpakken: "Uitpakken maar!",
   ronde2: "Ronde twee! De wekker loopt... maar niemand weet hoe lang!",
   wekker: "Tijd! De wekker gaat!",

@@ -35,6 +35,7 @@ export function Einde({ state, wacht = 0 }: { state: PublicState; wacht?: number
       {kampioenen.length > 0 && (
         <Kampioen code={state.code} kampioenen={kampioenen} pepernoten={pepernoten} wacht={wacht} />
       )}
+      <p className="tv-bron">Stem en geluid: ElevenLabs</p>
     </div>
   );
 }

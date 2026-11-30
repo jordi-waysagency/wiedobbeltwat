@@ -204,3 +204,6 @@
 
 /* focus: alleen de geluidsknop is bedienbaar (met muis of toetsenbord op de laptop) */
 .tv-geluid:focus-visible { outline: var(--lijn) solid var(--color-focus); outline-offset: 0.25rem; }
+
+/* naamsvermelding voor het gratis ElevenLabs-account: klein, rechtsonder in de veilige zone */
+.tv-bron { position: absolute; right: 6rem; bottom: 3.375rem; margin: 0; font-size: 1.5rem; color: var(--color-ink-60); }

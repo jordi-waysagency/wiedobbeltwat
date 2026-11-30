@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { PublicState } from "../../game";
 import { SpelMomentTv, SpelTv } from "../spellen";
+import { GeluidRegie } from "./GeluidRegie";
 import { useRoom } from "../useRoom";
 import { Icoon, doorgeefRichting } from "./acties";
 import { Beurt, isStart } from "./Beurt";
@@ -136,6 +137,7 @@ function Hub({ state, worp, scherm }: { state: PublicState; worp: Worp; scherm: 
 
       {scherm !== "lobby" && <Momenten state={state} rolt={worp.rolt} opSpel={scherm === "spel"} />}
       <SpelMomentTv state={state} />
+      <GeluidRegie state={state} worp={worp} />
       {scherm !== "spel" && <GeluidKnop scherm={scherm} />}
     </main>
   );
