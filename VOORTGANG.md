@@ -4,6 +4,21 @@ Nieuwste bovenaan.
 
 ---
 
+## 2026-11-30 (ma, laat) — Schermen, geluid en nieuwe naam live
+
+### Wat er af is
+- **Naam**: "Wie dobbelt wat?" (technisch `wiedobbeltwat`). "Pak 'm!" is de kreet in het spel. Repo: github.com/jordi-waysagency/wiedobbeltwat.
+- **Live**: https://wiedobbeltwat.jordi-2ff.workers.dev, met alle tv-, telefoon- en spelschermen. Gecontroleerd: een tv en 3 telefoons in echte Chrome tegen de live server, van meedoen tot een Pietenpauze, zonder consolefouten.
+- **Tv**: lobby met QR, opstelling (kring/rij), beurtscherm zoals in `design/tv-beurt`, momenten (joker, Dubbel!, wachten op), uitpakken, eindstand. **Telefoon**: meedoen met selfie, lobby/opzet, beurt, jokers, opdrachten, spelleider-menu. **Spellen**: Omschrijf het!, Tijdlijn, Wie van ons?, Pakjestoren, Pepernotenregen, plus duel-intro, keuze en beloning. Screenshots in `shots/`.
+- **Geluid**: presentator Laura (Eleven v4, Nederlands) plus effecten, eenmalig gemaakt met `scripts/geluid.mjs`. De tv speelt ze af via `tv/GeluidRegie.tsx`. De mp3's staan niet in de repo (gratis account), maar gaan wel mee bij online zetten. Uitspraak gecontroleerd met spraakherkenning; probleemwoorden omgespeld ("En... pak hem dan!", "Du-el!"). **Laura is tijdelijk**: Jordi kiest later een echte Nederlandse stem (vraagt een betaald account) en draait dan `node scripts/geluid.mjs --opnieuw`.
+
+### Wat nog niet werkt of niet getest is
+- Niet getest op echte telefoons (iOS Safari, Android Chrome) en via Chromecast: dat gebeurt woensdagavond.
+- Het domein wiedobbeltwat.nl is nog niet gekoppeld (wacht op registratie en Cloudflare). De oude Worker "pakjeskoorts" draait nog; die wordt alleen verwijderd als Jordi akkoord geeft.
+- Pakjestoren-titel: de uitspraak is nog twijfelachtig. Het spelleider-menu is niet bereikbaar tijdens een spel. Het lettertype komt nog van Google Fonts.
+
+---
+
 ## 2026-11-30 (ma, avond) — Live, gecontroleerd, besluiten verwerkt
 
 ### Wat er af is
