@@ -55,7 +55,7 @@ describe("heel spel met 6 bots (vaste seed, versnelde klok)", () => {
   });
 });
 
-describe.each([3, 12])("heel spel met %i spelers", (n) => {
+describe.each([2, 3, 12])("heel spel met %i spelers", (n) => {
   it("loopt foutloos tot het einde en dekt alle acties", () => {
     const sim = new Sim({ seed: 1000 + n, players: n, settings: { pakjes: 4 * n, round2Minutes: 10 }, leakEvery: 11 });
     expect(playUntilEnd(sim, NORMAL, 60_000, { holdAlarmUntilGame: true })).toBe(true);

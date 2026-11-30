@@ -31,10 +31,10 @@ describe("beurt", () => {
     sim.act(sim.host(), { type: "startGame" });
     expect(currentUp(sim.state)).toBe("p3");
   });
-  it("minimaal 3 spelers, maximaal 12", () => {
-    const sim = new Sim({ seed: 1, players: 2 });
-    expect(sim.act(sim.host(), { type: "startGame" })).toMatch(/Minimaal 3/);
-    for (let i = 0; i < 10; i++) sim.addPlayer();
+  it("minimaal 2 spelers, maximaal 12", () => {
+    const sim = new Sim({ seed: 1, players: 1 });
+    expect(sim.act(sim.host(), { type: "startGame" })).toMatch(/Minimaal 2/);
+    for (let i = 0; i < 11; i++) sim.addPlayer();
     expect(sim.state.order).toHaveLength(12);
     expect(sim.addPlayer()).toBeNull();
   });

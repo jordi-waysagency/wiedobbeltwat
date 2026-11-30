@@ -200,7 +200,7 @@ export const T = {
 export const PAUSE_GAP = { 1: [4, 7], 2: [3, 4] } as const;
 
 export const LIMITS = {
-  minPlayers: 3,
+  minPlayers: 2, // 2 kan (handig voor testen); het spel is bedoeld voor 3–12
   maxPlayers: 12,
   maxJokers: 2,
   maxOffers: 2,
