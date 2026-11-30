@@ -66,6 +66,19 @@ export interface PublicState {
   pauseDue: boolean;
   lastRoll: RollInfo | null;
   activity: PublicActivity | null;
+  /** Opdracht die de anderen nu keuren (de tekst is openbaar zodra hij gedaan is). */
+  keuring: {
+    id: string;
+    playerId: PlayerId;
+    text: string;
+    ja: number;
+    nee: number;
+    /** Aantal keurders (online, zonder de houder). */
+    keurders: number;
+    /** Wie al gestemd heeft (niet wat). */
+    gestemd: PlayerId[];
+    deadline: number;
+  } | null;
   alarmRung: boolean;
   canUndo: boolean;
   feed: FeedEvent[];
@@ -160,11 +173,28 @@ export function project(s: GameState, viewer: Viewer, content: ContentBank = def
     pauseDue: s.pause.due,
     lastRoll: s.lastRoll ? { ...s.lastRoll } : null,
     activity,
+    keuring: projectKeuring(s, content),
     alarmRung: s.alarmRung,
     canUndo: s.snapshots.length > 0 && (s.phase === "turn" || s.phase === "activity" || s.phase === "unwrap"),
     feed: s.feed.map((e) => ({ ...e })),
     seq: s.seq,
     standings,
     me,
+  };
+}
+
+function projectKeuring(s: GameState, content: ContentBank): PublicState["keuring"] {
+  const k = s.keuring ?? null;
+  if (!k) return null;
+  const stemmen = Object.entries(k.votes).filter(([id]) => id !== k.playerId);
+  return {
+    id: k.id,
+    playerId: k.playerId,
+    text: opdrachtById(content, k.textId)?.text ?? "?",
+    ja: stemmen.filter(([, v]) => v).length,
+    nee: stemmen.filter(([, v]) => !v).length,
+    keurders: s.order.filter((id) => id !== k.playerId && s.players[id]?.online).length,
+    gestemd: stemmen.map(([id]) => id),
+    deadline: k.deadline,
   };
 }

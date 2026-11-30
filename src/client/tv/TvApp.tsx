@@ -125,7 +125,7 @@ function Hub({ state, worp, scherm }: { state: PublicState; worp: Worp; scherm: 
           spelers={state.players}
           huidig={scherm === "beurt" ? huidig : null}
           richting={richting}
-          jokers={scherm !== "einde"}
+          jokers={scherm !== "einde" && state.settings.jokers !== false}
         />
       )}
 

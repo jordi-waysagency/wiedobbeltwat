@@ -2,7 +2,6 @@
 // één glazen plaat rechts met wat iedereen nu doet, de stapel linksboven en de spelers onderin.
 import type { PublicState } from "../../game";
 import { Dobbelsteen3D } from "../ui/Dobbelsteen3D";
-import { useGlas } from "../ui/useGlas";
 import { Icoon, kaartVoor } from "./acties";
 import type { Worp } from "./useWorp";
 
@@ -24,7 +23,7 @@ export function isStart(state: PublicState, worp: Worp) {
 }
 
 export function Beurt({ state, worp }: { state: PublicState; worp: Worp }) {
-  const plaat = useGlas<HTMLElement>({ refraction: 24, bezel: 0.3, curvature: 4, chroma: 0.1, specular: 0.5 });
+  // Grote plaat bewust zonder brekend glas: dat SVG-filter kost tijdens de worp/confetti ±75% van de beeldjes (gemeten).
   const g = worp.getoond;
   const start = isStart(state, worp);
 
@@ -74,7 +73,7 @@ export function Beurt({ state, worp }: { state: PublicState; worp: Worp }) {
         rolId={worp.rolSleutel}
         onGeland={worp.geland}
       />
-      <section ref={plaat} className="tv-plaat" aria-live="polite">
+      <section className="tv-plaat" aria-live="polite">
         {!start && <span className="tv-glans" key={`glans-${g?.seq}`} aria-hidden="true" />}
         {inhoud}
       </section>

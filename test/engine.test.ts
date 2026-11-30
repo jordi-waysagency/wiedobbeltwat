@@ -147,15 +147,77 @@ describe("Dubbel! en jokers", () => {
 });
 
 describe("opdrachten", () => {
-  it("gedaan in ronde 1 → pakje van de stapel (app telt mee); ronde 2 → van iemand naar keuze", () => {
+  const keurGoed = (sim: Sim, door: string[]) => {
+    const id = sim.state.keuring!.id;
+    for (const p of door) expect(sim.act(p, { type: "keur", keuringId: id, ok: true })).toBeNull();
+  };
+  it("gedaan + goedgekeurd: ronde 1 → pakje van de stapel (app telt mee); ronde 2 → van iemand naar keuze", () => {
     const { sim } = startedSim(4);
     patch(sim, (s) => s.players.p2.opdrachten.push({ id: "o-test", textId: "o01", eigenWorpenOver: 3 }, { id: "o-test2", textId: "o02", eigenWorpenOver: 3 }));
     sim.act("p2", { type: "opdrachtDone", opdrachtId: "o-test" });
+    expect(sim.state.pile).toBe(10); // nog niet: eerst keuren
+    expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtKeuring", playerId: "p2" });
+    expect(project(sim.state, { kind: "tv" }).keuring).toMatchObject({ playerId: "p2", keurders: 3, ja: 0 });
+    keurGoed(sim, ["p1", "p3"]); // 2 van 3 keurders
     expect(sim.state.pile).toBe(9);
+    expect(sim.state.keuring).toBeNull();
     expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtGedaan", reward: "stapel" });
     toRound2(sim);
     sim.act("p2", { type: "opdrachtDone", opdrachtId: "o-test2" });
+    keurGoed(sim, ["p1", "p4"]);
     expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtGedaan", reward: "kies" });
+  });
+  it("je eigen opdracht keur je niet; een meerderheid nee keurt af en de opdracht blijft", () => {
+    const { sim } = startedSim(4);
+    patch(sim, (s) => s.players.p2.opdrachten.push({ id: "o-test", textId: "o01", eigenWorpenOver: 3 }));
+    sim.act("p2", { type: "opdrachtDone", opdrachtId: "o-test" });
+    const id = sim.state.keuring!.id;
+    expect(sim.act("p2", { type: "keur", keuringId: id, ok: true })).toMatch(/anderen/);
+    sim.act("p1", { type: "keur", keuringId: id, ok: false });
+    sim.act("p3", { type: "keur", keuringId: id, ok: false });
+    expect(sim.state.keuring).toBeNull();
+    expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtAfgekeurd", playerId: "p2" });
+    expect(sim.state.players.p2.opdrachten).toHaveLength(1);
+    expect(sim.state.pile).toBe(10);
+  });
+  it("niemand keurt binnen de tijd → afgekeurd (opnieuw proberen mag); meer ja dan nee → goed", () => {
+    const { sim } = startedSim(4);
+    patch(sim, (s) => s.players.p2.opdrachten.push({ id: "o-test", textId: "o01", eigenWorpenOver: 3 }));
+    sim.act("p2", { type: "opdrachtDone", opdrachtId: "o-test" });
+    sim.advance(T.keuring + 1);
+    expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtAfgekeurd" });
+    sim.act("p2", { type: "opdrachtDone", opdrachtId: "o-test" });
+    sim.act("p1", { type: "keur", keuringId: sim.state.keuring!.id, ok: true });
+    // 1 van 3 is nog niet genoeg, maar bij de deadline wint ja van nee
+    expect(sim.state.keuring).not.toBeNull();
+    sim.advance(T.keuring + 1);
+    expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtGedaan" });
+  });
+  it("met 2 spelers is één ja genoeg", () => {
+    const { sim } = startedSim(2);
+    patch(sim, (s) => s.players.p2.opdrachten.push({ id: "o-test", textId: "o01", eigenWorpenOver: 3 }));
+    sim.act("p2", { type: "opdrachtDone", opdrachtId: "o-test" });
+    keurGoed(sim, ["p1"]);
+    expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtGedaan" });
+  });
+});
+
+describe("jokers uit", () => {
+  it("geen nieuwe jokers bij Dubbel!; duelwinst kan alleen een pakje zijn", () => {
+    const { sim, rig } = startedSim(4);
+    patch(sim, (s) => (s.settings.jokers = false));
+    rig.die(3);
+    sim.act(up(sim), { type: "roll" });
+    rig.die(3);
+    const wie = up(sim);
+    sim.act(wie, { type: "roll" });
+    expect(sim.state.players[wie].jokers).toHaveLength(0);
+    expect(sim.state.feed.some((e) => e.kind === "jokerDrawn")).toBe(false);
+  });
+  it("de spelleider zet jokers aan of uit in de instellingen", () => {
+    const { sim } = startedSim(4);
+    expect(sim.act(sim.state.hostId!, { type: "setSettings", settings: { jokers: false } })).toBeNull();
+    expect(project(sim.state, { kind: "tv" }).settings.jokers).toBe(false);
   });
 });
 

@@ -23,6 +23,7 @@ const PLAYER_ACTION_TYPES = new Set<PlayerAction["type"]>([
   "playJoker",
   "resolveOffer",
   "opdrachtDone",
+  "keur",
   "chooseOpponent",
   "chooseReward",
   "game",

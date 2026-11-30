@@ -32,6 +32,8 @@ export interface Settings {
   pakjes: number;
   round2Minutes: Round2Minutes;
   duels: boolean;
+  /** Jokers aan of uit. Uit: geen nieuwe jokers (Dubbel! en winnen geven alleen pepernoten), duelwinst is altijd een pakje. */
+  jokers: boolean;
   layout: Layout;
   /** Welke spellen in de rotatie zitten. */
   games: GameId[];
@@ -59,6 +61,17 @@ export interface Player {
   pepernoten: number;
   online: boolean;
   offlineSince: number | null;
+}
+
+/** Een opdracht die de houder "gedaan" meldt, wacht op goedkeuring van de anderen. */
+export interface Keuring {
+  id: string;
+  playerId: PlayerId;
+  opdrachtId: string;
+  textId: string;
+  /** Stem per speler: true = goedgekeurd. De houder stemt niet. */
+  votes: Record<PlayerId, boolean>;
+  deadline: number;
 }
 
 export type Phase = "lobby" | "turn" | "unwrap" | "activity" | "end";
@@ -121,6 +134,8 @@ export type FeedEvent =
     }
   | { seq: number; at: number; kind: "opdrachtGekregen"; playerId: PlayerId }
   | { seq: number; at: number; kind: "opdrachtGedaan"; playerId: PlayerId; reward: "stapel" | "kies" }
+  | { seq: number; at: number; kind: "opdrachtKeuring"; playerId: PlayerId; keuringId: string }
+  | { seq: number; at: number; kind: "opdrachtAfgekeurd"; playerId: PlayerId }
   | { seq: number; at: number; kind: "duelUitslag"; winnerId: PlayerId; loserId: PlayerId; gameId: GameId }
   | { seq: number; at: number; kind: "duelBeloning"; winnerId: PlayerId; loserId: PlayerId; choice: "pakje" | "joker" }
   | { seq: number; at: number; kind: "duelAfgebroken"; reason: string }
@@ -163,6 +178,8 @@ export interface GameState {
   rollCount: number;
   pause: { countdown: number; due: boolean };
   activity: Activity | null;
+  /** Opdracht die nu gekeurd wordt (hooguit één tegelijk). Ontbreekt in oude opgeslagen kamers. */
+  keuring?: Keuring | null;
   round2StartedAt: number | null;
   /** GEHEIM: verborgen eindtijd van ronde 2. Verlaat de server nooit. */
   alarmAt: number | null;
@@ -192,6 +209,7 @@ export const T = {
   pauseIntro: 5_000,
   reward: 15_000,
   pauseResult: 6_000,
+  keuring: 20_000,
   alarmJitter: 60_000,
   minAlarmFromNow: 30_000,
 } as const;

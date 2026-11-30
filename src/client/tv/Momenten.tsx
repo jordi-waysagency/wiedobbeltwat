@@ -1,5 +1,6 @@
 // Momenten uit de feed: kleine meldingen bovenin (Dubbel!, opdracht gedaan, overslaan, …) en grote onthullingen
 // over het hele scherm (joker gespeeld, ronde 2, de wekker). Na (her)laden wordt niets nagespeeld.
+import clsx from "clsx";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { FeedEvent, JokerType, PublicState } from "../../game";
@@ -54,6 +55,9 @@ function naarMomenten(state: PublicState, nieuw: FeedEvent[], nu: number): Momen
           id, soort: "melding", icoon: "vinkje", tekst: <>{n(e.playerId)} deed de opdracht</>,
           tweede: e.reward === "stapel" ? "Pak een pakje van de stapel" : "Pak een pakje van wie je wilt", vanaf,
         });
+        break;
+      case "opdrachtAfgekeurd":
+        uit.push({ id, soort: "melding", icoon: "overslaan", tekst: <>Nog niet goedgekeurd</>, tweede: `${naamVan(state, e.playerId)} mag het nog een keer proberen`, vanaf });
         break;
       case "overslaan":
         // Bij een worp staat het al op de plaat.
@@ -126,7 +130,9 @@ export function Momenten({ state, rolt, opSpel }: { state: PublicState; rolt: bo
 
   const groot = nu && nu.soort !== "melding" ? nu : null;
   const melding = nu?.soort === "melding" && !opSpel ? nu : null;
-  const wachtOp = !nu && !rolt && state.stalled && state.phase === "turn" && !state.activity ? state.up : null;
+  // Een opdracht die gekeurd wordt, blijft staan tot de kamer gestemd heeft (gaat vóór "wachten op").
+  const keuring = !nu && !opSpel ? state.keuring : null;
+  const wachtOp = !keuring && !nu && !rolt && state.stalled && state.phase === "turn" && !state.activity ? state.up : null;
 
   return (
     <>
@@ -134,6 +140,10 @@ export function Momenten({ state, rolt, opSpel }: { state: PublicState; rolt: bo
         <AnimatePresence mode="popLayout">
           {melding ? (
             <Melding key={melding.id} icoon={melding.icoon} tweede={melding.tweede}>{melding.tekst}</Melding>
+          ) : keuring ? (
+            <Melding key={`keuring-${keuring.id}`} icoon="vinkje" lang tweede={`Goed gedaan? Stem op je telefoon (${keuring.ja} van ${keuring.keurders})`}>
+              <b>{naamVan(state, keuring.playerId)}</b> deed: “{keuring.text}”
+            </Melding>
           ) : wachtOp ? (
             <Melding key={`wacht-${wachtOp}`} icoon="zandloper" zacht>
               Wachten op <b>{naamVan(state, wachtOp)}</b>
@@ -146,11 +156,11 @@ export function Momenten({ state, rolt, opSpel }: { state: PublicState; rolt: bo
   );
 }
 
-function Melding({ icoon, tweede, zacht, children }: { icoon: IcoonNaam; tweede?: string; zacht?: boolean; children: ReactNode }) {
+function Melding({ icoon, tweede, zacht, lang, children }: { icoon: IcoonNaam; tweede?: string; zacht?: boolean; lang?: boolean; children: ReactNode }) {
   const rustig = useReducedMotion();
   return (
     <motion.div
-      className={zacht ? "tv-melding zacht" : "tv-melding"}
+      className={clsx("tv-melding", zacht && "zacht", lang && "lang")}
       initial={{ opacity: 0, y: rustig ? 0 : -24, scale: rustig ? 1 : 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: rustig ? 0 : -16, transition: { duration: 0.22 } }}

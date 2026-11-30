@@ -268,6 +268,12 @@ export function botStep(sim: Sim, policy: BotPolicy, opts: { holdAlarmUntilGame?
     if (p.opdrachten.length > 0 && r.next() < policy.opdrachtChance) {
       sim.act(id, { type: "opdrachtDone", opdrachtId: p.opdrachten[0].id });
     }
+    const k = sim.state.keuring;
+    // Stemmen zonder de bot-random te gebruiken, zodat vaste-seed-spellen hetzelfde blijven verlopen.
+    if (k && k.playerId !== id && !(id in k.votes)) {
+      const ok = (sim.state.seq + id.length) % 6 !== 0;
+      if (sim.act(id, { type: "keur", keuringId: k.id, ok }) === null) sim.cover("keuring");
+    }
     const card = p.jokers.length ? pickOf(r, p.jokers) : null;
     if (card && r.next() < policy.jokerChance) {
       const keepForDuel = policy.steer && (card.type === "schild" || card.type === "doorschuiven");
@@ -459,7 +465,16 @@ export function leakCheck(s: GameState, content: ContentBank, rng: Rng) {
     m.alarmAt = (m.alarmAt ?? s.createdAt) + 12_345 + Math.floor(rng.next() * 100_000);
     same(m, null, "alarmAt");
     // Na het rinkelen is het moment openbaar (de wekker-gebeurtenis draagt dat tijdstip); daarvóór nooit.
-    if (s.alarmAt !== null && !s.alarmRung) for (const b of base) expect(b.includes(String(s.alarmAt))).toBe(false);
+    // Komt het getal toch voor, dan moet het een ander, openbaar tijdstip zijn dat toevallig gelijk valt (bijv. de deadline
+    // van een minispel): het staat er dan ook nog als de eindtijd verschuift. Anders is het een lek.
+    if (s.alarmAt !== null && !s.alarmRung) {
+      const verschoven = projectAll(m, content);
+      base.forEach((b, i) => {
+        const at = b.indexOf(String(s.alarmAt));
+        if (at >= 0 && !verschoven[i].includes(String(s.alarmAt)))
+          throw new Error(`LEK (alarmAt als tekst) bij: ${b.slice(Math.max(0, at - 160), at + 40)}`);
+      });
+    }
     for (const b of base) expect(b.includes("alarmAt")).toBe(false);
   }
   // 2. Tokens, snapshots-inhoud, decks, gebruikte inhoud.

@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { PublicState } from "../../game";
 import { Avatar } from "../ui/Avatar";
-import { useGlas } from "../ui/useGlas";
 import { Icoon } from "./acties";
 
 /** `wacht`: seconden tot de opkomst begint (als eerst "De wekker gaat!" over het scherm gaat). */
@@ -42,7 +41,7 @@ export function Einde({ state, wacht = 0 }: { state: PublicState; wacht?: number
 
 function Kampioen({ code, kampioenen, pepernoten, wacht }: { code: string; kampioenen: { p: PublicState["players"][number]; plek: number }[]; pepernoten: number; wacht: number }) {
   const rustig = useReducedMotion();
-  const plaat = useGlas<HTMLDivElement>({ refraction: 24, bezel: 0.3, curvature: 4, chroma: 0.1, specular: 0.5 });
+  // Grote plaat bewust zonder brekend glas: dat SVG-filter kost tijdens de worp/confetti ±75% van de beeldjes (gemeten).
   const [teller, setTeller] = useState(0);
   useEffect(() => {
     const t = window.setTimeout(() => setTeller(pepernoten), (wacht + (rustig ? 0.4 : 1.1)) * 1000);
@@ -51,7 +50,6 @@ function Kampioen({ code, kampioenen, pepernoten, wacht }: { code: string; kampi
   const maat = kampioenen.length === 1 ? 10 : kampioenen.length === 2 ? 8 : 6;
   return (
     <motion.section
-      ref={plaat}
       className="tv-kampioen"
       initial={{ opacity: 0, y: rustig ? 0 : 40 }}
       animate={{ opacity: 1, y: 0 }}

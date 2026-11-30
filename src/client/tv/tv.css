@@ -43,7 +43,9 @@
 
 /* ── beurt ── */
 .tv-beurt { position: absolute; inset: 0; }
-.tv-steen { position: absolute !important; left: 0; top: 0; width: 62.5%; height: 100%; }
+/* Boven het glas (dock 20, meter, plaat): ligt de rollende steen eronder, dan rekent de browser elk beeldje alle
+   backdrop-filters opnieuw uit en hapert de worp, zeker tijdens casten. Het doek is doorzichtig behalve de steen. */
+.tv-steen { position: absolute !important; left: 0; top: 0; width: 62.5%; height: 100%; z-index: 25; pointer-events: none; }
 
 .tv-plaat { position: absolute; right: var(--zone-x); top: 46%; transform: translateY(-50%); width: 47rem; padding: var(--space-2xl); border-radius: var(--radius-card); overflow: hidden; }
 .tv-plaat::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 80% at 15% 0%, var(--glas-licht-zacht) 0%, transparent 55%); }
@@ -137,6 +139,8 @@
 .tv-melding-icoon svg { width: 2.5rem; height: 2.5rem; }
 .tv-melding-tekst { display: grid; font-size: var(--tv-s); line-height: 1.15; font-weight: 600; }
 .tv-melding-tekst .tweede { color: var(--color-ink-72); }
+.tv-melding.lang { white-space: normal; max-width: 72rem; border-radius: 2.75rem; }
+.tv-melding.lang .tv-melding-tekst > span:first-child { text-wrap: balance; }
 .tv-melding.zacht .tv-melding-icoon { background: var(--color-ink-16); color: var(--color-ink); }
 
 /* ── grote momenten ── */

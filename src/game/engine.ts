@@ -46,6 +46,8 @@ export type PlayerAction =
   | { type: "playJoker"; cardId: string; targetId?: PlayerId | null }
   | { type: "resolveOffer"; discardId: string }
   | { type: "opdrachtDone"; opdrachtId: string }
+  /** Stem over de opdracht van een ander: goedgekeurd of niet. */
+  | { type: "keur"; keuringId: string; ok: boolean }
   | { type: "chooseOpponent"; playerId: PlayerId }
   | { type: "chooseReward"; choice: "pakje" | "joker" }
   | { type: "game"; input: unknown }
@@ -92,6 +94,7 @@ export const DEFAULT_SETTINGS: Settings = {
   pakjes: 20,
   round2Minutes: 20,
   duels: true,
+  jokers: true,
   layout: "tafel",
   games: ALL_GAMES.slice(),
 };
@@ -120,6 +123,7 @@ export function createGame(code: string, now: number, settings: Partial<Settings
     rollCount: 0,
     pause: { countdown: 0, due: false },
     activity: null,
+    keuring: null,
     round2StartedAt: null,
     alarmAt: null,
     alarmRung: false,
@@ -160,6 +164,7 @@ export function nextDeadline(s: GameState): number | null {
       if (d !== null) c.push(d);
     } else c.push(a.deadline);
   }
+  if (s.keuring) c.push(s.keuring.deadline);
   const host = s.hostId ? s.players[s.hostId] : null;
   if (host && !host.online && host.offlineSince !== null && onlineCandidates(s).length > 0) {
     c.push(host.offlineSince + T.hostOffline);
@@ -231,6 +236,8 @@ function apply(s: GameState, a: Action, ctx: Ctx): string | null {
       return resolveOffer(me, a.discardId);
     case "opdrachtDone":
       return opdrachtDone(s, me, a.opdrachtId, ctx);
+    case "keur":
+      return keur(s, by, a.keuringId, a.ok, ctx);
     case "chooseOpponent":
       return chooseOpponent(s, by, a.playerId, ctx);
     case "chooseReward":
@@ -373,6 +380,8 @@ function removePlayer(s: GameState, id: PlayerId, ctx: Ctx): string | null {
 
   delete s.players[id];
   s.order = s.order.filter((p) => p !== id);
+  // Houder weg → keuring vervalt; keurder weg → opnieuw tellen.
+  if (s.keuring) beslisKeuring(s, ctx, false);
   if (s.starterId === id) s.starterId = null;
   if (s.hostId === id) s.hostId = s.order[0] ?? null;
   if (s.phase !== "lobby") feed(s, ctx, { kind: "spelerWeg", playerId: id });
@@ -402,6 +411,10 @@ function setSettings(s: GameState, patch: Partial<Settings>, ctx: Ctx): string |
   if (patch.duels !== undefined) {
     if (typeof patch.duels !== "boolean") return "Duels aan of uit.";
     next.duels = patch.duels;
+  }
+  if (patch.jokers !== undefined) {
+    if (typeof patch.jokers !== "boolean") return "Jokers aan of uit.";
+    next.jokers = patch.jokers;
   }
   if (patch.layout !== undefined) {
     if (patch.layout !== "tafel" && patch.layout !== "tv") return "Opstelling: aan tafel of voor de tv.";
@@ -451,6 +464,7 @@ function startRound2(s: GameState, ctx: Ctx) {
 function endGame(s: GameState, ctx: Ctx) {
   s.phase = "end";
   s.activity = null;
+  s.keuring = null;
   s.pause.due = false;
   s.extraTurns = [];
   s.endedAt = ctx.now;
@@ -618,9 +632,14 @@ function drawJokerType(s: GameState, ctx: Ctx): JokerType {
   return ALL_JOKERS[0];
 }
 
+/** Oude opgeslagen kamers kennen de instelling nog niet: daar staan jokers aan. */
+export function jokersAan(s: GameState): boolean {
+  return s.settings.jokers !== false;
+}
+
 export function awardJoker(s: GameState, pid: PlayerId, reason: "dubbel" | "duel" | "groep", ctx: Ctx) {
   const p = s.players[pid];
-  if (!p) return;
+  if (!p || !jokersAan(s)) return;
   const card = { id: `j${s.nextId++}`, type: drawJokerType(s, ctx) };
   if (p.jokers.length < LIMITS.maxJokers) p.jokers.push(card);
   else {
@@ -727,9 +746,64 @@ function playJoker(s: GameState, by: PlayerId, cardId: string, targetId: PlayerI
 }
 
 function opdrachtDone(s: GameState, p: Player, opdrachtId: string, ctx: Ctx): string | null {
+  const o = p.opdrachten.find((x) => x.id === opdrachtId);
+  if (!o) return "Die opdracht heb je niet.";
+  if (s.phase === "lobby" || s.phase === "end") return "Nu kan dat niet.";
+  const k = s.keuring ?? null;
+  if (k) return k.playerId === p.id ? "De anderen keuren je opdracht al." : "Even wachten: er wordt al een opdracht gekeurd.";
+  // De anderen keuren goed. Is er niemand online om te keuren, dan geldt hij meteen.
+  if (keurders(s, p.id).length === 0) {
+    beloonOpdracht(s, p, opdrachtId, ctx);
+    return null;
+  }
+  s.keuring = { id: `k${s.nextId++}`, playerId: p.id, opdrachtId, textId: o.textId, votes: {}, deadline: ctx.now + T.keuring };
+  feed(s, ctx, { kind: "opdrachtKeuring", playerId: p.id, keuringId: s.keuring.id });
+  return null;
+}
+
+/** Wie mag keuren: iedereen die online is, behalve de houder. */
+function keurders(s: GameState, houder: PlayerId): PlayerId[] {
+  return s.order.filter((id) => id !== houder && s.players[id]?.online);
+}
+
+function keur(s: GameState, by: PlayerId, keuringId: string, ok: boolean, ctx: Ctx): string | null {
+  const k = s.keuring ?? null;
+  if (!k || k.id !== keuringId) return "Deze opdracht is al gekeurd.";
+  if (by === k.playerId) return "Je eigen opdracht keuren de anderen.";
+  if (typeof ok !== "boolean") return "Goed of niet goed?";
+  k.votes[by] = ok;
+  beslisKeuring(s, ctx, false);
+  return null;
+}
+
+/**
+ * Lief beslissen: goedgekeurd zodra minstens de helft van de keurders ja zegt; afgekeurd zodra een echte meerderheid nee zegt.
+ * Bij de deadline: goed als er meer ja dan nee is. Afgekeurd → de opdracht blijft, opnieuw proberen mag.
+ */
+function beslisKeuring(s: GameState, ctx: Ctx, deadline: boolean) {
+  const k = s.keuring ?? null;
+  if (!k) return;
+  const p = s.players[k.playerId];
+  if (!p || !p.opdrachten.some((o) => o.id === k.opdrachtId)) {
+    s.keuring = null;
+    return;
+  }
+  const wie = keurders(s, k.playerId);
+  const ja = wie.filter((id) => k.votes[id] === true).length;
+  const nee = wie.filter((id) => k.votes[id] === false).length;
+  const n = wie.length;
+  if (n === 0 || ja * 2 >= n && ja > 0 || (deadline && ja > nee)) {
+    s.keuring = null;
+    beloonOpdracht(s, p, k.opdrachtId, ctx);
+  } else if (nee * 2 > n || deadline) {
+    s.keuring = null;
+    feed(s, ctx, { kind: "opdrachtAfgekeurd", playerId: p.id });
+  }
+}
+
+function beloonOpdracht(s: GameState, p: Player, opdrachtId: string, ctx: Ctx) {
   const idx = p.opdrachten.findIndex((o) => o.id === opdrachtId);
-  if (idx < 0) return "Die opdracht heb je niet.";
-  if (s.phase === "lobby") return "Het spel is nog niet begonnen.";
+  if (idx < 0) return;
   p.opdrachten.splice(idx, 1);
   // Beloning: ronde 1 een pakje van de stapel (app telt mee), ronde 2 een pakje van iemand naar keuze.
   if (s.round === 1 && (s.phase === "turn" || s.phase === "activity") && s.pile > 0) {
@@ -738,7 +812,6 @@ function opdrachtDone(s: GameState, p: Player, opdrachtId: string, ctx: Ctx): st
   } else {
     feed(s, ctx, { kind: "opdrachtGedaan", playerId: p.id, reward: "kies" });
   }
-  return null;
 }
 
 // ───────────────────────────── duels & Pietenpauze ─────────────────────────────
@@ -797,6 +870,7 @@ function chooseReward(s: GameState, by: PlayerId, choice: "pakje" | "joker", ctx
   if (a?.kind !== "duel" || a.stage !== "reward") return "Er valt nu niets te kiezen.";
   if (a.winnerId !== by) return "Alleen de winnaar kiest.";
   if (choice !== "pakje" && choice !== "joker") return "Kies pakje of joker.";
+  if (choice === "joker" && !jokersAan(s)) return "Jokers staan uit.";
   giveReward(s, a, choice, ctx);
   return null;
 }
@@ -967,6 +1041,7 @@ function tick(s: GameState, ctx: Ctx): string | null {
     feed(s, ctx, { kind: "wekker" });
   }
   if (s.activity) runActivity(s, ctx);
+  if (s.keuring && ctx.now >= s.keuring.deadline) beslisKeuring(s, ctx, true);
   return null;
 }
 
