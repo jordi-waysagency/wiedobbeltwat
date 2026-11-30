@@ -6,6 +6,10 @@ Werkdocument voor de visuele richting. Dit is nog geen vergrendeld systeem: de w
 - Niveau: een grafisch pakket dat een Nederlandse omroep (Talpa/SBS6) zou kunnen uitzenden, met de afwerking van Apple (Liquid Glass, CarPlay, het macOS-Dock).
 - Energie van een muziekquiz-studio (neon, verzadigde kleurtegels, lichtbundels), maar **nooit** de look, naam, kaarten, logo of het decor van Hitster, 30 Seconds of een bestaand tv-programma.
 
+## Gekozen richting (30 nov)
+- **Richting A "Zes ogen"** (`design/richting-a/`): de zes ogen van een dobbelsteen zijn gekleurde lampjes en vormen samen het vraagteken van het beeldmerk. Nachtblauwe studio, ledwand van stippen, zwarte gelakte steen met oplichtende ogen. Letters: Archivo (extra breed, alleen beeldmerk) en Figtree (OFL). Jordi: "het leukste", maar beweging, belichting en schaduwen klopten nog niet. Richting B ("De uitslag") is afgevallen.
+- **Maten: Apple-verhoudingen, geen posterformaat** ("waarom is alles zo enorm groot en lomp?"). Tv (1920×1080) volgens tvOS: lopende tekst ±29–32 px, kopjes 38–48 px, hooguit één regel per scherm rond 76 px; alleen het getal waar het om draait (worp, stapel) mag groot. Telefoon volgens iOS: grote titel 34 px, tekst 17 px, knop 50 px hoog. De startpagina is een laptoppagina en krijgt gewone schermmaten. Dit vervangt de eerdere regel "tekst ≥ 56 px".
+
 ## Ja (goedgekeurd)
 - Diepe gradiënten met een warme lichtbundel achter de dobbelsteen.
 - Liquid Glass voor de informatielaag (plaat, meter, spelersbalk, naamlabel).
