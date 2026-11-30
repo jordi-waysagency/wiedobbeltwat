@@ -17,6 +17,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@number-flow/react": "^0.6.2",
+    "cannon-es": "^0.20.0",
     "clsx": "^2.1.1",
     "motion": "^14.14.0",
     "partyserver": "^0.5.10",
