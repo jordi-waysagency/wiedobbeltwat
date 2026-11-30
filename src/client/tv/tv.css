@@ -1,0 +1,206 @@
+/* Hallmark · shape: app screen · genre: playful · theme: custom · idea: "de dobbelsteen ligt in een warme lichtbundel, wat je moet doen zweeft er als één glazen plaat naast" · vibe: "tvOS 26 op pakjesavond, warm, diep, groot" · v2.0.0 (port van design/tv-beurt) */
+/* Tv-hub. Port van design/tv-beurt (DESIGN.md): diep toneel per actie, Liquid Glass alleen op de informatielaag
+ * (plaat, meter, spelersbalk, naamlabel, meldingen), nooit glas op glas. 1rem = 16px op 1920 breed (html.tv).
+ * Veilige zone voor uitzending: 6rem (96px) links/rechts, 3.75rem (60px) boven/onder.
+ * Leesbare tekst ≥ 2.5rem (40px), lijnen ≥ 0.1875rem (3px), rustige en grote bewegingen (castvertraging). */
+/* Hallmark · waive 29 · glas alleen op de informatielaag, nooit glas op glas, dicht bij minder transparantie · Jordi koos Apple Liquid Glass (tvOS 26) */
+
+/* tv-tokens bovenop ui/tokens.css: mijtergoud, pakpapierrood, papier en schaduwen */
+:root {
+  --goud: oklch(84% 0.12 86); --rood: oklch(55% 0.2 27);
+  --qr-wit: oklch(99.5% 0.004 80); --qr-schaduw: oklch(10% 0.04 20 / 0.3);
+  --stip-rand: oklch(20% 0.06 22 / 0.85); --leeg-vulling: oklch(98% 0.01 60 / 0.06);
+  --scrim: oklch(12% 0.04 20 / 0.9); --kaart-schaduw: oklch(5% 0.02 20 / 0.7); --vloer-schaduw: oklch(5% 0.02 20 / 0.3);
+  --kaart-a: oklch(98.5% 0.01 80); --kaart-b: oklch(93% 0.025 75);
+  --kaartrug-a: oklch(48% 0.19 27); --kaartrug-b: oklch(36% 0.15 24);
+  --papier: oklch(96% 0.02 80); --papier-licht: oklch(99% 0.01 80);
+}
+
+.tv-app { --zone-y: 3.75rem; --zone-x: 6rem; --lijn: 0.1875rem;
+  position: fixed; inset: 0; overflow: hidden; isolation: isolate; color: var(--color-ink); background: var(--color-paper);
+  font-family: var(--font-body); line-height: 1.2; user-select: none; }
+:where(.tv-app) :where(p, h1, h2) { margin: 0; }
+.tv-app b { font-weight: 800; }
+
+.tv-overvloei { animation: tv-in 320ms var(--ease-out) both; }
+@keyframes tv-in { from { opacity: 0; } to { opacity: 1; } }
+
+.tv-laag { position: absolute; inset: 0; }
+.tv-laag[data-zichtbaar="false"] { visibility: hidden; }
+.tv-spel { position: absolute; inset: 0; z-index: 30; }
+
+/* ── gedeelde type ── */
+.tv-titel-xl { font-size: 9rem; line-height: 0.95; font-weight: 800; letter-spacing: var(--tracking-display); text-wrap: balance; }
+.tv-titel-l { font-size: var(--tv-l); line-height: 1; font-weight: 800; letter-spacing: var(--tracking-display); }
+.tv-uitleg { font-size: var(--tv-s); line-height: 1.2; font-weight: 600; color: var(--color-ink-72); }
+.tv-straks { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--lijn) solid var(--color-rule); font-size: var(--tv-s); line-height: 1.2; font-weight: 600; color: var(--color-ink-60); }
+.tv-straks b { color: var(--color-ink); font-weight: 700; }
+
+/* glas zonder engine (kleine, wisselende vlakken): vulling, lichtrand, schaduw */
+.tv-plaat, .tv-meter, .tv-melding, .tv-naam, .tv-geluid, .tv-meedoen-klein, .tv-kampioen {
+  background: var(--glas-vulling); -webkit-backdrop-filter: blur(1.5rem) saturate(170%); backdrop-filter: blur(1.5rem) saturate(170%);
+  box-shadow: inset 0 0.0625rem 0 var(--glas-licht), inset 0 -0.0625rem 0 var(--glas-licht-zacht), inset 0 0 0 0.0625rem var(--glas-rand), 0 2.5rem 5rem -2rem var(--glas-schaduw); }
+
+/* ── beurt ── */
+.tv-beurt { position: absolute; inset: 0; }
+.tv-steen { position: absolute !important; left: 0; top: 0; width: 62.5%; height: 100%; }
+
+.tv-plaat { position: absolute; right: var(--zone-x); top: 46%; transform: translateY(-50%); width: 47rem; padding: var(--space-2xl); border-radius: var(--radius-card); overflow: hidden; }
+.tv-plaat::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 80% at 15% 0%, var(--glas-licht-zacht) 0%, transparent 55%); }
+.tv-glans { position: absolute; inset: -20% -60%; pointer-events: none; background: linear-gradient(100deg, transparent 40%, var(--glas-licht-zacht) 50%, transparent 60%); animation: tv-glans 900ms var(--ease-out) both; }
+@keyframes tv-glans { 0% { transform: translateX(-60%); opacity: 1; } 100% { transform: translateX(60%); opacity: 0; } }
+
+.tv-plaat .regels { position: relative; display: grid; }
+.tv-plaat .koprij { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 4rem; }
+.tv-plaat .worp { display: flex; align-items: center; gap: var(--space-md); min-width: 0; font-size: var(--tv-s); font-weight: 600; color: var(--color-ink-60); white-space: nowrap; }
+.tv-plaat .worp .wie { display: inline-block; vertical-align: bottom; overflow: hidden; text-overflow: ellipsis; max-width: 20rem; }
+.tv-plaat .worp b { flex: none; display: inline-grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 1rem; background: var(--color-ink); color: var(--color-paper); font-size: 2.25rem; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 0.5rem 1rem -0.375rem var(--glas-schaduw); }
+.tv-plaat .icoon { flex: none; width: 4rem; height: 4rem; display: grid; place-items: center; color: var(--color-ink-72); }
+.tv-plaat .icoon svg { width: 3rem; height: 3rem; }
+.tv-plaat .titel { margin-top: var(--space-md); font-size: var(--tv-l); line-height: 1.05; font-weight: 800; letter-spacing: var(--tracking-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-wrap: nowrap; }
+.tv-plaat .uitleg { margin-top: var(--space-md); font-size: var(--tv-s); line-height: 1.2; font-weight: 600; color: var(--color-ink-72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-plaat .straks { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--lijn) solid var(--color-rule); font-size: var(--tv-s); line-height: 1.2; font-weight: 600; color: var(--color-ink-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-plaat .straks b { color: var(--color-ink-72); font-weight: 700; }
+.tv-plaat .regels.wissel { animation: tv-wissel 520ms var(--veer); }
+@keyframes tv-wissel { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+@supports (corner-shape: squircle) { .tv-plaat .worp b { border-radius: 1.375rem; corner-shape: squircle; } }
+
+/* de stapel als meter (CarPlay-klok): ring + getal; ronde 2: een stille wekker */
+.tv-meter { position: absolute; top: var(--zone-y); left: var(--zone-x); width: 8rem; height: 8rem; border-radius: 50%; display: grid; place-items: center; }
+.tv-meter > svg:first-child { position: absolute; inset: var(--space-sm); width: calc(100% - 2 * var(--space-sm)); height: calc(100% - 2 * var(--space-sm)); transform: rotate(-90deg); }
+.tv-meter .spoor { stroke: var(--color-ink-16); }
+.tv-meter .boog { stroke: var(--color-ink); transition: stroke-dashoffset 600ms var(--veer); }
+.tv-meter b { position: relative; font-size: var(--tv-s); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tv-wekker { position: relative; width: 3.5rem; height: 3.5rem; color: var(--color-ink); }
+.tv-wekker .wijzer { transform-box: view-box; transform-origin: 12px 13px; animation: tv-tik 60s steps(60) infinite; }
+@keyframes tv-tik { to { transform: rotate(360deg); } }
+
+/* ── spelersbalk (iOS 26-dock) ── */
+.tv-dock-plek { position: absolute; left: 0; right: 0; bottom: var(--zone-y); display: flex; justify-content: center; pointer-events: none; z-index: 20; }
+.tv-dock { --icoon: 4.5rem; --dock-rand: 1.5rem; --dock-ruimte: 1rem;
+  position: relative; display: flex; align-items: center; gap: var(--dock-ruimte); padding: var(--dock-rand); margin: 0; list-style: none; overflow: visible;
+  background: var(--glas-helder); -webkit-backdrop-filter: blur(0.75rem) saturate(180%) brightness(1.08); backdrop-filter: blur(0.75rem) saturate(180%) brightness(1.08);
+  box-shadow: inset 0 0 1.25rem var(--glas-licht-zacht), 0 1.5rem 3.5rem -1.5rem var(--glas-schaduw); }
+.tv-dock::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(60% 140% at 12% -20%, var(--glas-licht) 0%, transparent 45%), radial-gradient(50% 120% at 95% 120%, var(--glas-licht-zacht) 0%, transparent 60%); mix-blend-mode: screen; }
+.tv-dock li { position: relative; display: grid; justify-items: center; }
+.tv-dock li::after { content: ""; position: absolute; bottom: calc(var(--dock-rand) / -2 - 0.25rem); width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-ink); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.tv-dock li[aria-current="true"]::after { opacity: 1; }
+.tv-app-icoon { box-shadow: inset 0 0.0625rem 0 var(--glas-licht-zacht), 0 0.5rem 1rem -0.5rem var(--glas-schaduw); font-size: 1.875rem !important; }
+.tv-app-icoon:has(img)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0.0625rem var(--color-ink-16); }
+.tv-dock li[data-offline] .tv-app-icoon { opacity: 0.4; filter: grayscale(0.7); transition: opacity var(--dur-long) var(--ease-out); }
+.tv-naam { position: absolute; bottom: calc(100% + 2.5rem); padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); font-size: var(--tv-s); font-weight: 700; white-space: nowrap; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-long) var(--veer); }
+/* label van wie niet aan de beurt is: weg voor oog en voorleesfunctie */
+.tv-naam[aria-hidden="true"] { opacity: 0; transform: translateY(0.5rem); }
+.tv-jokerstip { position: absolute; top: -0.375rem; right: -0.375rem; display: flex; gap: 0.25rem; }
+.tv-jokerstip i { width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--goud); box-shadow: 0 0 0 0.1875rem var(--stip-rand); }
+.tv-leeg span { display: block; width: 4.5rem; height: 4.5rem; border-radius: 1.125rem; background: var(--leeg-vulling); box-shadow: inset 0 0 0 var(--lijn) var(--color-ink-16); }
+.tv-pijl { position: absolute; bottom: calc(100% + 1.25rem); translate: -50% 0; width: 2.25rem; height: 2.25rem; color: var(--color-ink-72); }
+.tv-pijl svg { width: 100%; height: 100%; }
+
+/* ── lobby: verzamelen ── */
+.tv-lobby { position: absolute; inset: 0; }
+.tv-beeldmerk { position: absolute; top: var(--zone-y); left: var(--zone-x); font-size: 3rem; line-height: 1; font-weight: 800; letter-spacing: var(--tracking-display); }
+.tv-meedoen { position: absolute; left: var(--zone-x); top: 13rem; }
+.tv-label { font-size: var(--tv-s); font-weight: 600; color: var(--color-ink-72); }
+.tv-code { margin-top: var(--space-sm); font-size: 13rem; line-height: 0.9; font-weight: 800; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.tv-code.klein { margin-top: 0; font-size: 4.5rem; letter-spacing: 0.06em; }
+.tv-adres { margin-top: var(--space-xl); font-size: var(--tv-s); font-weight: 600; color: var(--color-ink-60); }
+.tv-adres b { color: var(--color-ink); font-weight: 700; }
+.tv-status { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--lijn) solid var(--color-rule); font-size: var(--tv-s); font-weight: 600; color: var(--color-ink-72); }
+.tv-status b { color: var(--color-ink); font-weight: 700; }
+.tv-qr-kaart { position: absolute; right: calc(var(--zone-x) + 4rem); top: 11.5rem; width: 27rem; padding: 1.5rem; border-radius: 2.5rem; background: var(--qr-wit); box-shadow: 0 2.5rem 5rem -2rem var(--glas-schaduw), 0 0.5rem 1.5rem -0.5rem var(--qr-schaduw); }
+.tv-qr-kaart.klein { position: static; width: 10.5rem; padding: 0.75rem; border-radius: 1.25rem; box-shadow: none; }
+.tv-qr { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
+
+/* ── lobby: opstelling ── */
+.tv-meedoen-klein { position: absolute; top: var(--zone-y); right: var(--zone-x); display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-lg); padding-right: var(--space-xl); border-radius: 2.5rem; }
+.tv-meedoen-klein .tv-label { font-size: var(--tv-s); }
+.tv-opstelling-kop { position: absolute; left: 50%; text-align: center; translate: -50% -50%; }
+.tv-opstelling-kop[data-plek="midden"] { top: 52%; }
+.tv-opstelling-kop[data-plek="boven"] { top: 22%; }
+.tv-opstelling-kop .tv-uitleg { margin-top: var(--space-md); }
+.tv-stoel { position: absolute; translate: -50% -50%; display: grid; justify-items: center; }
+.tv-stoel .avatar { box-shadow: inset 0 0.0625rem 0 var(--glas-licht-zacht), 0 1rem 2rem -1rem var(--glas-schaduw); }
+.tv-stoel-naam { position: absolute; top: calc(100% + 0.5rem); max-width: 14rem; font-size: var(--tv-s); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-opstelling="tv"] .tv-stoel-naam { max-width: calc(var(--stoel) + 3rem); }
+.tv-begint { position: absolute; bottom: calc(100% + 0.75rem); padding: 0.25rem var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--tv-s); font-weight: 800; white-space: nowrap; box-shadow: 0 0.75rem 1.5rem -0.75rem var(--glas-schaduw); }
+.tv-pijlen { position: absolute; inset: 0; pointer-events: none; color: var(--color-ink-60); }
+.tv-kringpijl { position: absolute; width: 2.25rem; height: 2.25rem; }
+.tv-kringpijl svg { width: 100%; height: 100%; }
+.tv-rijpijlen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tv-status.onder { position: absolute; left: 50%; bottom: var(--zone-y); translate: -50% 0; margin: 0; padding: 0; border: 0; white-space: nowrap; }
+
+/* ── meldingen bovenin ── */
+.tv-meldplek { position: absolute; top: var(--zone-y); left: 50%; translate: -50% 0; z-index: 40; display: grid; justify-items: center; pointer-events: none; }
+.tv-melding { display: flex; align-items: center; gap: var(--space-lg); padding: 0.875rem 2.5rem 0.875rem 0.875rem; border-radius: 3rem; white-space: nowrap; }
+.tv-melding-icoon { flex: none; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); }
+.tv-melding-icoon svg { width: 2.5rem; height: 2.5rem; }
+.tv-melding-tekst { display: grid; font-size: var(--tv-s); line-height: 1.15; font-weight: 600; }
+.tv-melding-tekst .tweede { color: var(--color-ink-72); }
+.tv-melding.zacht .tv-melding-icoon { background: var(--color-ink-16); color: var(--color-ink); }
+
+/* ── grote momenten ── */
+.tv-groot { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--scrim); }
+.tv-joker { display: flex; align-items: center; gap: 5rem; max-width: calc(100% - 2 * var(--zone-x)); }
+.tv-jokerkaart-plek { perspective: 120rem; flex: none; }
+.tv-jokerkaart { position: relative; width: 17rem; height: 23rem; transform-style: preserve-3d; }
+.tv-jokerkaart .voor, .tv-jokerkaart .achter { position: absolute; inset: 0; border-radius: 2rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 3rem 6rem -2rem var(--kaart-schaduw); }
+.tv-jokerkaart .voor { display: grid; place-items: center; background: linear-gradient(170deg, var(--kaart-a), var(--kaart-b)); color: var(--rood); }
+.tv-jokerkaart .voor svg { width: 9rem; height: 9rem; }
+.tv-jokerkaart .achter { transform: rotateY(180deg); background: radial-gradient(circle at 50% 50%, var(--goud) 0 0.2rem, transparent 0.25rem) 0 0 / 1.5rem 1.5rem, linear-gradient(160deg, var(--kaartrug-a), var(--kaartrug-b)); box-shadow: inset 0 0 0 0.75rem var(--kaartrug-b), inset 0 0 0 1rem var(--goud), 0 3rem 6rem -2rem var(--kaart-schaduw); }
+.tv-joker-tekst { display: grid; gap: var(--space-md); min-width: 0; }
+.tv-speelt { font-size: 4.5rem; line-height: 1; font-weight: 700; color: var(--color-ink-72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-jokernaam { font-size: 7.5rem; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; color: var(--goud); white-space: nowrap; transform-origin: left center; }
+.tv-aankondiging { display: grid; justify-items: center; text-align: center; gap: var(--space-lg); }
+.tv-groot-icoon { display: block; width: 10rem; height: 10rem; color: var(--goud); }
+.tv-groot-icoon svg { width: 100%; height: 100%; }
+.tv-groot-icoon.rinkel svg { animation: tv-rinkel 250ms ease-in-out 0.4s 6; transform-origin: 50% 55%; }
+@keyframes tv-rinkel { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+
+/* ── uitpakken ── */
+.tv-moment { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--zone-y) var(--zone-x) 13rem; }
+.tv-moment .tv-uitleg { margin-top: var(--space-lg); }
+.tv-pakje { width: 15rem; height: 15rem; margin-bottom: var(--space-lg); overflow: visible; }
+.tv-pakje .schaduw { fill: var(--vloer-schaduw); }
+.tv-pakje .doos { fill: var(--papier); }
+.tv-pakje .deksel { fill: var(--papier-licht); }
+.tv-pakje .lint, .tv-pakje .strik { fill: var(--goud); }
+
+/* ── einde ── */
+.tv-einde { position: absolute; inset: 0; }
+.tv-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.tv-einde-tekst { position: absolute; left: var(--zone-x); top: 44%; translate: 0 -50%; width: 58rem; z-index: 2; }
+.tv-einde-tekst .tv-uitleg { margin-top: var(--space-lg); }
+.tv-einde.zonder .tv-einde-tekst { left: 50%; translate: -50% -50%; text-align: center; width: 80rem; }
+.tv-straks.regel { color: var(--color-ink); font-weight: 700; }
+.tv-kampioen { position: absolute; right: var(--zone-x); top: 44%; translate: 0 -50%; z-index: 2; width: 40rem; padding: var(--space-2xl) var(--space-xl); border-radius: var(--radius-card); text-align: center; display: grid; justify-items: center; }
+.tv-kampioen-label { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--tv-s); font-weight: 700; color: var(--color-ink-72); }
+.tv-kampioen-label svg { width: 2.5rem; height: 2.5rem; color: var(--goud); fill: var(--goud); }
+.tv-kampioen-gezichten { display: flex; justify-content: center; gap: var(--space-lg); margin-top: var(--space-xl); }
+.tv-kampioen-een { display: grid; justify-items: center; gap: var(--space-sm); min-width: 0; }
+.tv-kampioen-een .avatar { box-shadow: 0 1.5rem 3rem -1.25rem var(--glas-schaduw); }
+.tv-kampioen-een .naam { max-width: 16rem; font-size: var(--tv-s); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-pepernoten { margin-top: var(--space-lg); display: grid; justify-items: center; font-size: var(--tv-s); font-weight: 600; color: var(--color-ink-72); }
+.tv-pepernoten b { font-size: 7.5rem; line-height: 1; font-weight: 800; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+
+/* ── geluid: één tik ── */
+.tv-geluid { position: absolute; right: var(--zone-x); bottom: var(--zone-y); z-index: 60; display: flex; align-items: center; gap: var(--space-sm); height: 4.5rem; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); color: var(--color-ink); font: inherit; font-size: var(--tv-s); font-weight: 700; cursor: pointer; transition: transform 140ms var(--ease-out), opacity var(--dur-long) var(--ease-out); }
+.tv-geluid:active { transform: scale(0.97); }
+.tv-geluid svg { width: 2.5rem; height: 2.5rem; flex: none; }
+.tv-geluid.aan { color: var(--color-ink-72); }
+.tv-app:not([data-scherm="lobby"]) .tv-geluid { width: 4.5rem; padding: 0; justify-content: center; }
+.tv-app:not([data-scherm="lobby"]) .tv-geluid span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-plaat .regels.wissel { animation: tv-zacht 200ms ease; }
+  @keyframes tv-zacht { from { opacity: 0.4; } to { opacity: 1; } }
+  .tv-glans { display: none; }
+  .tv-naam, .tv-meter .boog { transition: opacity 200ms ease; }
+  .tv-wekker .wijzer, .tv-groot-icoon.rinkel svg { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tv-plaat, .tv-meter, .tv-melding, .tv-naam, .tv-geluid, .tv-meedoen-klein, .tv-kampioen, .tv-dock { background: var(--color-paper-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* focus: alleen de geluidsknop is bedienbaar (met muis of toetsenbord op de laptop) */
+.tv-geluid:focus-visible { outline: var(--lijn) solid var(--color-focus); outline-offset: 0.25rem; }

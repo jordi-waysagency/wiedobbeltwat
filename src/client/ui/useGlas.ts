@@ -28,9 +28,14 @@ export function useGlas<T extends HTMLElement>(opties: GlasOpties = {}) {
       glas = createGlass(el, { mode: "backdrop", fit: true, radius: r, fallback: "blur(16px) saturate(1.8)", refraction: 22, bezel: 0.4, curvature: 3, chroma: 0.12, specular: 0.55, ...opties });
     };
     document.fonts.ready.then(maak);
-    const ro = new ResizeObserver(() => maak());
+    // Opnieuw opbouwen buiten de ResizeObserver-callback (anders: "ResizeObserver loop completed") en hooguit één keer per frame.
+    let frame = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(maak);
+    });
     ro.observe(el);
-    return () => { ro.disconnect(); glas?.destroy(); };
+    return () => { cancelAnimationFrame(frame); ro.disconnect(); glas?.destroy(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sleutel]);
   return ref;

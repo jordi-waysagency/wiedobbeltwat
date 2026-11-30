@@ -1,0 +1,266 @@
+/* Hallmark · shape: app screen (telefoon) · genre: playful · theme: custom · idea: "de telefoon is je eigen dobbelsteen en je geheime kaarten" · vibe: "iOS op pakjesavond, warm, diep, groot"
+ * paper: het warme toneel van de tv · accent: mint, alleen voor jouw beurt en de hoofdknop · display: Albert Sans · body: Albert Sans
+ * nav: kopregel met avatar + menu (blad van onderen) · signature: de 3D-steen die je zelf tikt · states: jouw beurt, wachten, geheim, minder beweging */
+/* Telefoon (390×844 en groter). Alles hangt onder html.telefoon, zodat de tv er niets van merkt.
+   Content is massief (kaarten, lijsten); glas alleen op de bedieningslaag (knoppen, schakelaars, segmenten). */
+
+:root {
+  /* vlakken: massief, warm, iets lichter dan het toneel */
+  --tel-vlak: oklch(29% 0.085 24);
+  --tel-vlak-2: oklch(35% 0.1 26);
+  --tel-vlak-rand: oklch(98.5% 0.006 70 / 0.1);
+  --tel-tekst-2: oklch(98.5% 0.006 70 / 0.74);
+  --tel-tekst-3: oklch(98.5% 0.006 70 / 0.58);
+  --tel-mint: var(--color-accent);
+  --tel-mint-ink: var(--color-accent-ink);
+  --tel-goud: oklch(84% 0.13 82);
+  --tel-veer-uit: cubic-bezier(0.23, 1, 0.32, 1);
+  /* jokers: één kleur per kaart, verzadigd maar warm */
+  --tel-joker-schild: linear-gradient(150deg, oklch(55% 0.14 252), oklch(40% 0.14 262));
+  --tel-joker-door: linear-gradient(150deg, oklch(54% 0.11 205), oklch(40% 0.1 216));
+  --tel-joker-nog: linear-gradient(150deg, oklch(56% 0.13 62), oklch(43% 0.12 48));
+  --tel-joker-grijp: linear-gradient(150deg, oklch(55% 0.19 28), oklch(42% 0.16 24));
+  --tel-joker-ruil: linear-gradient(150deg, oklch(54% 0.16 332), oklch(40% 0.14 342));
+  --tel-joker-om: linear-gradient(150deg, oklch(52% 0.11 152), oklch(39% 0.09 162));
+  --tel-joker-duel: linear-gradient(150deg, oklch(52% 0.16 300), oklch(38% 0.15 292));
+  /* vaste kleuren van de telefoon */
+  --tel-inkt-donker: oklch(26% 0.08 24);
+  --tel-wit-30: oklch(98.5% 0.006 70 / 0.3);
+  --tel-wit-14: oklch(98.5% 0.006 70 / 0.14);
+  --tel-wit-12: oklch(98.5% 0.006 70 / 0.12);
+  --tel-schaduw-kaart: oklch(8% 0.04 20 / 0.8);
+  --tel-rood-diep: oklch(30% 0.1 24);
+  --tel-goud-inkt: oklch(28% 0.07 60);
+  --tel-op-kaart: oklch(99% 0.005 70);
+  --tel-wit-22: oklch(98.5% 0.006 70 / 0.22);
+  --tel-wit-20: oklch(98.5% 0.006 70 / 0.2);
+  --tel-wit-10: oklch(98.5% 0.006 70 / 0.1);
+  --tel-wit-06: oklch(98.5% 0.006 70 / 0.06);
+  --tel-wit-04: oklch(98.5% 0.006 70 / 0.04);
+  --tel-scrim: oklch(8% 0.03 20);
+  --tel-rood-licht: oklch(78% 0.14 25);
+  --tel-mint-gloed: oklch(70% 0.13 168 / 0.7);
+  --tel-mint-bundel: oklch(56% 0.13 168 / 0.55);
+  --tel-schaduw-blad: oklch(5% 0.03 20 / 0.7);
+  --tel-bundel: oklch(46% 0.15 34 / 0.85);
+  --tel-seg-pil: oklch(46% 0.1 28);
+  --tel-goud-inkt-2: oklch(36% 0.08 60);
+  --tel-goud-inkt-3: oklch(34% 0.07 60);
+  --tel-vlak-blad: oklch(31% 0.09 25);
+  --tel-inkt-donker-10: oklch(26% 0.08 24 / 0.1);
+  --tel-blad: oklch(25% 0.075 23);
+  --tel-knop-wit-inkt: oklch(24% 0.06 24);
+  --tel-wit-knop: oklch(100% 0 0 / 0.94);
+  --tel-glans-rand: oklch(100% 0 0 / 0.25);
+  --tel-glans: oklch(100% 0 0 / 0.22);
+  --tel-schaduw-blokje: oklch(10% 0.04 20 / 0.6);
+  /* Liquid Glass-componenten op het donkere toneel */
+  --tel-lg-on: oklch(80% 0.15 160);
+  --tel-lg-track: oklch(23% 0.07 22);
+  --tel-lg-track-off: oklch(98.5% 0.006 70 / 0.22);
+  --tel-lg-tint: oklch(98% 0.01 60 / 0.1);
+  --tel-lg-shadow-1: 0 1px 3px oklch(10% 0.04 20 / 0.35);
+  --tel-lg-shadow-2: 0 6px 18px -6px oklch(10% 0.04 20 / 0.55);
+}
+html.telefoon {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  --lg-accent: var(--color-accent);
+  --lg-on: var(--tel-lg-on);
+  --lg-surface: var(--tel-vlak);
+  --lg-track: var(--tel-lg-track);
+  --lg-track-off: var(--tel-lg-track-off);
+  --lg-text: var(--color-ink);
+  --lg-text-muted: var(--tel-tekst-2);
+  --lg-on-glass: var(--color-ink);
+  --lg-tint: var(--tel-lg-tint);
+  --lg-focus: var(--color-focus);
+  --lg-shadow-1: var(--tel-lg-shadow-1);
+  --lg-shadow-2: var(--tel-lg-shadow-2);
+}
+html.telefoon body { background: var(--color-paper); overscroll-behavior: none; }
+html.telefoon input, html.telefoon textarea, html.telefoon select { font-size: max(16px, 1em); }
+html.telefoon :is(button, a, [role="button"], label) { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Alles hieronder geldt alleen op de telefoon (nesting onder html.telefoon). */
+html.telefoon {
+  /* het scherm: toneel als eigen achtergrond (lg-button breekt dit als bekende achtergrond) */
+  .tel { position: relative; min-height: 100dvh; display: flex; flex-direction: column; color: var(--color-ink);
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    background:
+      radial-gradient(70% 38% at 50% 30%, var(--tel-bundel) 0%, transparent 100%),
+      radial-gradient(120% 80% at 50% 0%, var(--color-paper-2) 0%, var(--color-paper) 70%);
+    }
+  .tel[data-mijn-beurt="ja"] { background:
+      radial-gradient(70% 40% at 50% 34%, var(--tel-mint-bundel) 0%, transparent 100%),
+      radial-gradient(120% 80% at 50% 0%, var(--color-paper-2) 0%, var(--color-paper) 70%); }
+  .tel-inhoud { flex: 1; display: flex; flex-direction: column; padding: 0 20px 24px; gap: 20px; }
+
+  /* kopregel */
+  .kop { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 20px; }
+  .kop-naam { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; overflow: clip; text-overflow: ellipsis; white-space: nowrap; }
+  .kop-sub { font-size: 13px; color: var(--tel-tekst-3); font-weight: 600; }
+  .kop-rechts { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .ronde-knop { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 0; color: var(--color-ink);
+    background: var(--tel-wit-12); }
+  .ronde-knop svg { width: 22px; height: 22px; }
+  .stapel { display: inline-flex; align-items: baseline; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--tel-wit-10);
+    font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; line-height: 32px; }
+  .stapel small { font-size: 13px; font-weight: 600; color: var(--tel-tekst-2); }
+
+  /* typografie */
+  .titel { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+  .titel-xl { font-size: 44px; letter-spacing: -0.035em; }
+  .lead { font-size: 17px; line-height: 1.35; color: var(--tel-tekst-2); margin: 0; text-wrap: pretty; }
+  .sectie { font-size: 15px; font-weight: 600; color: var(--tel-tekst-3); margin: 0 4px 8px; }
+
+  /* knoppen */
+  .knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border: 0; border-radius: 999px;
+    font: inherit; font-size: 17px; font-weight: 700; letter-spacing: -0.005em; cursor: pointer; color: var(--color-ink); background: var(--tel-wit-14);
+    transition: transform 140ms var(--tel-veer-uit), opacity 160ms ease, background-color 160ms ease; }
+  .knop:active:not(:disabled) { transform: scale(0.96); }
+  .knop:disabled { background: var(--tel-wit-10); color: var(--tel-tekst-3); box-shadow: none; cursor: default; }
+  .knop-hoofd { min-height: 58px; font-size: 19px; background: var(--tel-mint); color: var(--tel-mint-ink); box-shadow: 0 10px 28px -12px var(--tel-mint-gloed); }
+  .knop-wit { background: var(--color-ink); color: var(--tel-inkt-donker); }
+  .knop-breed { width: 100%; }
+  .knop-klein { min-height: 40px; padding: 0 16px; font-size: 15px; }
+  .knop-rood { color: var(--tel-rood-licht); }
+  .knop svg { width: 20px; height: 20px; }
+
+  /* massieve groepen zoals iOS-instellingen */
+  .groep { background: var(--tel-vlak); border-radius: 22px; box-shadow: inset 0 0 0 1px var(--tel-vlak-rand); overflow: clip; }
+  .rij { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px; }
+  .rij + .rij { box-shadow: inset 0 1px 0 var(--tel-vlak-rand); }
+  .rij-label { font-size: 17px; font-weight: 600; flex: 1; min-width: 0; }
+  .rij-label small { display: block; font-size: 14px; font-weight: 500; color: var(--tel-tekst-3); margin-top: 2px; }
+  .rij-knop { width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 120ms ease; }
+  .rij-knop:active { background: var(--tel-wit-06); }
+
+  /* stepper */
+  .stepper { display: inline-flex; align-items: center; gap: 4px; }
+  .stepper-knop { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--tel-wit-12);
+    color: var(--color-ink); transition: transform 120ms var(--tel-veer-uit), background-color 120ms ease; }
+  .stepper-knop:active:not(:disabled) { transform: scale(0.9); background: var(--tel-wit-20); }
+  .stepper-knop:disabled { background: var(--tel-wit-04); color: var(--tel-wit-30); cursor: default; }
+  .stepper-knop svg { width: 20px; height: 20px; }
+  .stepper-getal { min-width: 52px; text-align: center; font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; }
+
+  /* volgorde-nummer (geen ring om de avatar: DESIGN.md) */
+  .nummer { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums;
+    background: var(--tel-wit-14); color: var(--color-ink); flex: none; }
+  .nummer[data-leeg="ja"] { background: transparent; box-shadow: inset 0 0 0 2px var(--tel-wit-30); color: transparent; }
+  .begint { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; border: 0; font: inherit; font-size: 14px; font-weight: 700;
+    background: transparent; color: var(--tel-tekst-3); box-shadow: inset 0 0 0 1.5px var(--tel-wit-22); transition: transform 120ms var(--tel-veer-uit), background-color 160ms ease, color 160ms ease; }
+  .begint:active { transform: scale(0.94); }
+  .begint[aria-pressed="true"] { background: var(--tel-mint); color: var(--tel-mint-ink); box-shadow: none; }
+
+  /* glas-schillen */
+  .glas-plek { display: inline-flex; }
+  lg-segmented { --lg-radius: 14px; --lg-radius-sm: 11px; --lg-surface: var(--tel-seg-pil); --lg-accent: var(--color-ink); padding: 3px; gap: 3px; }
+  lg-segmented .lg-refract { padding: 3px; gap: 3px; }
+  .lg-seg__option { height: 38px; line-height: 38px; font-size: 15px; font-weight: 700; min-width: 0; padding: 0 12px; }
+  .glas-segmenten--breed, .glas-segmenten--breed lg-segmented { width: 100%; }
+  .glas-segmenten--breed .lg-seg__option { flex: 1; }
+  .lg-button__el { min-height: 50px; padding: 0 22px; font-size: 17px; border-radius: 25px; }
+
+  /* dobbelsteen */
+  .steen-vak { position: relative; width: 100%; display: grid; place-items: center; }
+  .steen-knop { position: relative; border: 0; padding: 0; background: transparent; border-radius: 40px; cursor: pointer; transition: transform 160ms var(--tel-veer-uit); }
+  .steen-knop:active:not(:disabled) { transform: scale(0.95); }
+  .steen-knop[data-bezig="ja"] .steen { animation: tel-wiebel 420ms ease-in-out infinite; }
+  .steen { display: block; }
+  .steen-doek { width: 100%; height: 100%; }
+  .steen-knop:disabled { cursor: default; }
+
+  /* actiekaart (wat de laatste worp betekent) */
+  .actie { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 22px; background: var(--tel-vlak); box-shadow: inset 0 0 0 1px var(--tel-vlak-rand); }
+  .worp-blokje { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-ink); color: var(--tel-rood-diep);
+    font-weight: 800; font-size: 24px; flex: none; box-shadow: 0 4px 10px -4px var(--tel-schaduw-blokje); }
+  .actie-titel { font-weight: 800; font-size: 20px; letter-spacing: -0.015em; }
+  .actie-uitleg { font-size: 15px; color: var(--tel-tekst-2); margin-top: 1px; }
+
+  /* jokers: Wallet-kaarten */
+  .geheim { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--tel-tekst-3); letter-spacing: 0.02em; }
+  .geheim svg { width: 14px; height: 14px; }
+  .joker { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; padding: 18px 18px 16px; border-radius: 22px;
+    color: var(--tel-op-kaart); overflow: clip; isolation: isolate;
+    box-shadow: inset 0 1px 0 var(--tel-glans-rand), 0 14px 30px -16px var(--tel-schaduw-kaart); }
+  .joker::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 70% at 15% 0%, var(--tel-glans), transparent 60%); }
+  .joker + .joker { margin-top: 12px; }
+  .joker-merk { font-size: 14px; font-weight: 700; opacity: 0.85; }
+  .joker-naam { font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: -0.025em; line-height: 1.05; margin-top: 2px; }
+  .joker-uitleg { font-size: 15px; line-height: 1.3; opacity: 0.9; max-width: 22ch; }
+  .joker-onder { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .joker-speel { min-height: 44px; padding: 0 18px; font-size: 16px; background: var(--tel-wit-knop); color: var(--tel-knop-wit-inkt); flex: none; }
+  .joker-figuur { position: absolute; right: -14px; top: -10px; width: 120px; height: 120px; opacity: 0.2; z-index: -1; }
+
+  /* opdracht: geheime kaart */
+  .opdracht { padding: 18px; border-radius: 22px; background: var(--tel-goud); color: var(--tel-goud-inkt); box-shadow: 0 14px 30px -16px var(--tel-schaduw-kaart); }
+  .opdracht .joker-merk { color: var(--tel-goud-inkt-2); opacity: 1; }
+  .opdracht-tekst { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; margin: 6px 0 4px; text-wrap: pretty; }
+  .opdracht-beloning { font-size: 15px; color: var(--tel-goud-inkt-3); margin: 0 0 14px; }
+  .opdracht .knop { background: var(--tel-goud-inkt); color: var(--tel-goud); }
+
+  /* aandacht voor de spelleider */
+  .melding { padding: 16px; border-radius: 22px; background: var(--color-ink); color: var(--tel-inkt-donker); }
+  .melding .knop { background: var(--tel-inkt-donker-10); color: var(--tel-inkt-donker); }
+  .melding .knop-hoofd { background: var(--tel-rood-diep); color: var(--color-ink); box-shadow: none; }
+
+  /* spelers-raster */
+  .spelers { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 8px; }
+  .speler { display: flex; flex-direction: column; align-items: center; gap: 6px; width: calc((100% - 24px) / 4); min-width: 0; }
+  .speler span:last-child { font-size: 13px; font-weight: 600; color: var(--tel-tekst-2); max-width: 100%; overflow: clip; text-overflow: ellipsis; white-space: nowrap; }
+  .speler[data-offline="ja"] { opacity: 0.45; }
+
+  /* invoer */
+  .veld { width: 100%; height: 60px; padding: 0 20px; border-radius: 18px; border: 0; background: var(--tel-vlak); color: var(--color-ink);
+    font: inherit; font-size: 22px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--tel-vlak-rand); outline: none; transition: box-shadow 160ms ease; }
+  .veld:focus { box-shadow: inset 0 0 0 2px var(--tel-mint); }
+  .veld::placeholder { color: var(--tel-tekst-3); }
+  .code-veld { height: 84px; text-align: center; font-size: 48px; font-weight: 800; letter-spacing: 0.32em; padding: 0 0 0 0.32em; }
+
+  /* selfie */
+  .selfie-rond { width: 200px; height: 200px; border-radius: 999px; overflow: clip; background: var(--tel-vlak); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--tel-vlak-rand); }
+  .selfie-rond img { width: 100%; height: 100%; object-fit: cover; }
+  .selfie-rond svg { width: 64px; height: 64px; color: var(--tel-tekst-3); }
+  .verborgen-invoer { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  /* onderbalk met de hoofdknop */
+  .onder { position: sticky; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); margin-top: auto;
+    background: linear-gradient(to top, var(--color-paper) 55%, transparent); display: flex; flex-direction: column; gap: 8px; }
+  .onder[hidden] { display: none; }
+  .hint { text-align: center; font-size: 15px; color: var(--tel-tekst-3); margin: 0; }
+
+  /* blad (spelleider-menu) */
+  .blad-achter { position: fixed; inset: 0; min-height: 100dvh; background: var(--tel-scrim); opacity: calc(0.6 * (1 - var(--drawer-swipe-progress, 0)));
+    transition: opacity 450ms cubic-bezier(0.32, 0.72, 0, 1); }
+  .blad-achter[data-starting-style], .blad-achter[data-ending-style] { opacity: 0; }
+  .blad-achter[data-swiping] { transition-duration: 0ms; }
+  .blad-kijk { position: fixed; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
+  .blad { --bleed: 3rem; width: 100%; max-height: calc(88dvh + var(--bleed)); margin-bottom: calc(-1 * var(--bleed)); padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px) + var(--bleed));
+    background: var(--tel-blad); color: var(--color-ink); border-radius: 30px 30px 0 0; box-shadow: 0 -10px 40px -10px var(--tel-schaduw-blad), inset 0 1px 0 var(--tel-vlak-rand);
+    overflow-y: auto; overscroll-behavior: contain; outline: 0;
+    transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform 450ms cubic-bezier(0.32, 0.72, 0, 1); }
+  .blad[data-starting-style], .blad[data-ending-style] { transform: translateY(calc(100% - var(--bleed) + 2px)); }
+  .blad[data-swiping] { -webkit-user-select: none; user-select: none; }
+  .blad-greep { width: 40px; height: 5px; border-radius: 3px; background: var(--tel-wit-30); margin: 4px auto 14px; }
+  .blad-titel { font-weight: 800; font-size: 24px; letter-spacing: -0.02em; margin: 0 4px 16px; }
+  .blad .groep { background: var(--tel-vlak-blad); }
+  .blad section + section { margin-top: 24px; }
+
+  /* Sonner op het toneel */
+  & [data-sonner-toaster] { --offset-top: calc(12px + env(safe-area-inset-top, 0px)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .knop, .stepper-knop, .steen-knop, .begint, .blad, .blad-achter { transition-duration: 0ms !important; }
+    .steen-knop[data-bezig="ja"] .steen { animation: none; opacity: 0.7; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rij-knop:hover { background: var(--tel-wit-04); }
+  }
+}
+@keyframes tel-wiebel { 0%, 100% { transform: rotate(0deg) translateY(0); } 25% { transform: rotate(-5deg) translateY(-6px); } 75% { transform: rotate(5deg) translateY(-6px); } }
+html.telefoon .knop-breed-glas, html.telefoon .knop-breed-glas lg-button, html.telefoon .knop-breed-glas .lg-button__el { width: 100%; }
+
+/* Duel-intro: wie wordt uitgedaagd kan nog een Schild of Doorschuiven spelen. Zweeft onderaan boven het spelscherm. */
+.tel-afweer { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; }
