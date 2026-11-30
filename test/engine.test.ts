@@ -149,7 +149,7 @@ describe("Dubbel! en jokers", () => {
 describe("opdrachten", () => {
   it("gedaan in ronde 1 → pakje van de stapel (app telt mee); ronde 2 → van iemand naar keuze", () => {
     const { sim } = startedSim(4);
-    patch(sim, (s) => s.players.p2.opdrachten.push({ id: "o-test", textId: "o01" }, { id: "o-test2", textId: "o02" }));
+    patch(sim, (s) => s.players.p2.opdrachten.push({ id: "o-test", textId: "o01", eigenWorpenOver: 3 }, { id: "o-test2", textId: "o02", eigenWorpenOver: 3 }));
     sim.act("p2", { type: "opdrachtDone", opdrachtId: "o-test" });
     expect(sim.state.pile).toBe(9);
     expect(sim.state.feed.at(-1)).toMatchObject({ kind: "opdrachtGedaan", reward: "stapel" });
@@ -421,7 +421,7 @@ describe("projectie naar clients", () => {
     toRound2(sim);
     giveJoker(sim, "p1", "schild");
     giveJoker(sim, "p2", "grijp");
-    patch(sim, (s) => s.players.p3.opdrachten.push({ id: "ox", textId: "o03" }));
+    patch(sim, (s) => s.players.p3.opdrachten.push({ id: "ox", textId: "o03", eigenWorpenOver: 3 }));
     const tv = JSON.stringify(project(sim.state, { kind: "tv" }));
     expect(tv).not.toContain(String(sim.state.alarmAt));
     expect(tv).not.toContain("alarmAt");

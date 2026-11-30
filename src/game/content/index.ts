@@ -1,9 +1,9 @@
-// Inhoud voor de spellen. LET OP: de JSON-bestanden zijn nu PLACEHOLDER-sets (TODO).
-// Het volledige, geverifieerde materiaal is een aparte taak; het formaat hieronder blijft gelijk.
-import woordenRaw from "./woorden.json";
-import gebeurtenissenRaw from "./gebeurtenissen.json";
-import vragenRaw from "./vragen.json";
-import opdrachtenRaw from "./opdrachten.json";
+// Inhoud voor de spellen: het definitieve materiaal uit /content (200 woorden, 60 tijdlijnkoppen met bron,
+// 60 "Wie van ons"-vragen, 30 opdrachten). Hier omgezet naar het formaat van de spelmotor.
+import woordenBron from "../../../content/woorden.json";
+import tijdlijnBron from "../../../content/tijdlijn.json";
+import vragenBron from "../../../content/wievanons.json";
+import opdrachtenBron from "../../../content/opdrachten.json";
 
 export interface Woord { id: string; text: string; level: "makkelijk" | "medium" }
 export interface Gebeurtenis { id: string; headline: string; year: number; source: string }
@@ -49,10 +49,10 @@ export function validateContent(c: ContentBank): ContentBank {
 }
 
 export const defaultContent: ContentBank = validateContent({
-  woorden: woordenRaw.items as Woord[],
-  gebeurtenissen: gebeurtenissenRaw.items,
-  vragen: vragenRaw.items,
-  opdrachten: opdrachtenRaw.items,
+  woorden: woordenBron.map((w, i) => ({ id: `wd${String(i + 1).padStart(3, "0")}`, text: w.woord, level: w.niveau as Woord["level"] })),
+  gebeurtenissen: tijdlijnBron.map((e) => ({ id: e.id, headline: e.kop, year: e.jaar, source: e.bron })),
+  vragen: vragenBron.map((v) => ({ id: v.id, text: v.vraag })),
+  opdrachten: opdrachtenBron.map((o) => ({ id: o.id, text: o.tekst })),
 });
 
 export const woordById = (c: ContentBank, id: string) => c.woorden.find((w) => w.id === id);

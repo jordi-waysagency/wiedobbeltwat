@@ -480,7 +480,7 @@ export function leakCheck(s: GameState, content: ContentBank, rng: Rng) {
     const mp = m.players[id];
     mp.jokers = mp.jokers.map((j) => ({ id: j.id + "x", type: ALL_JOKERS[(ALL_JOKERS.indexOf(j.type) + 1) % ALL_JOKERS.length] }));
     mp.jokerOffers = mp.jokerOffers.map((j) => ({ id: j.id + "x", type: ALL_JOKERS[(ALL_JOKERS.indexOf(j.type) + 3) % ALL_JOKERS.length] }));
-    mp.opdrachten = mp.opdrachten.map((o) => ({ id: o.id + "x", textId: o.textId === "o01" ? "o02" : "o01" }));
+    mp.opdrachten = mp.opdrachten.map((o) => ({ ...o, id: o.id + "x", textId: o.textId === "o01" ? "o02" : "o01" }));
     same(m, id, `kaarten van ${id}`);
   }
   // 4. Spelgeheimen.

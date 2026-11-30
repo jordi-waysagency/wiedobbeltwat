@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { defaultContent, generateCode, isCleanCode, normalizeCode, parseClientMessage, seededRng, validateContent } from "../src/game";
-import gebeurtenissen from "../src/game/content/gebeurtenissen.json";
 
 describe("kamercodes", () => {
   it("4 letters, geen O/I/L, geen scheldwoorden", () => {
@@ -19,10 +18,16 @@ describe("kamercodes", () => {
 });
 
 describe("inhoud", () => {
-  it("placeholder-sets zijn geldig en duidelijk gemarkeerd als TODO", () => {
+  it("het definitieve materiaal is geldig en compleet", () => {
     expect(() => validateContent(defaultContent)).not.toThrow();
-    expect(gebeurtenissen._todo).toMatch(/TODO/);
-    for (const e of defaultContent.gebeurtenissen) expect(e.headline).toMatch(/TODO/); // geen verzonnen geschiedenis
+    expect(defaultContent.woorden).toHaveLength(200);
+    expect(defaultContent.gebeurtenissen).toHaveLength(60);
+    expect(defaultContent.vragen).toHaveLength(60);
+    expect(defaultContent.opdrachten).toHaveLength(30);
+    for (const e of defaultContent.gebeurtenissen) {
+      expect(e.source).toMatch(/^https:\/\//); // elk jaartal heeft een bron
+      expect(e.headline).not.toMatch(/\d{4}/); // de kop verraadt het jaartal niet
+    }
   });
 });
 
