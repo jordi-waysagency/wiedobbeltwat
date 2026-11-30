@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakjeskoorts tv</title>
+<meta name="description" content="Het tv-scherm van Pakjeskoorts tijdens een beurt: de worp, wat iedereen nu doet en wie daarna gooit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tv-beurt.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<main class="toneel" id="toneel" data-toon="4">
+  <div class="veld" id="veld" aria-hidden="true"></div>
+  <div class="veld nieuw" id="veld-nieuw" aria-hidden="true"></div>
+
+  <button class="tegel" id="tegel" aria-label="Gooi opnieuw (demo)"><span class="reserve" id="reserve" aria-hidden="true">4</span></button>
+
+  <p class="meter glas" aria-label="23 pakjes op de stapel">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="spoor" cx="50" cy="50" r="44" fill="none" stroke-width="7"/><circle class="boog" id="boog" cx="50" cy="50" r="44" fill="none" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="23.3"/></svg>
+    <b id="stapel" aria-hidden="true">23</b>
+  </p>
+
+  <ol class="dock glas" id="dock" aria-label="Spelers in beurtvolgorde">
+    <li style="--kleur: var(--speler-1)"><span class="app" aria-hidden="true">O</span><span class="naam">Opa</span></li>
+    <li style="--kleur: var(--speler-2)" aria-current="true"><span class="app" aria-hidden="true">F</span><span class="naam">Fleur</span></li>
+    <li style="--kleur: var(--speler-3)"><span class="app" aria-hidden="true">D</span><span class="naam">Daan</span></li>
+    <li style="--kleur: var(--speler-4)"><span class="app" aria-hidden="true">M</span><span class="naam">Mila</span></li>
+    <li style="--kleur: var(--speler-5)"><span class="app" aria-hidden="true">J</span><span class="naam">Jordi</span></li>
+    <li style="--kleur: var(--speler-6)"><span class="app" aria-hidden="true">O</span><span class="naam">Oma</span></li>
+  </ol>
+
+  <section class="paneel glas" id="paneel" aria-live="polite">
+    <div class="regels" id="regels">
+      <div class="koprij">
+        <p class="worp" id="worp">Fleur gooide <b>4</b></p>
+        <span class="icoon" id="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <h1 class="titel" id="titel">Naar rechts</h1>
+      <p class="uitleg" id="uitleg">Iedereen geeft één pakje door</p>
+      <p class="straks" id="straks"><b>Daan</b> is hierna</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="./dobbelsteen.js"></script>
+</body>
+</html>

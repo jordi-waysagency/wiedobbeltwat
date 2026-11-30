@@ -1,0 +1,10 @@
+{
+  "_todo": "TODO: PLACEHOLDER-SET. Dit zijn GEEN echte gebeurtenissen en de jaartallen zijn dummy's om de spellogica te testen. De echte lijst (60 Nederlandse popcultuur-/nieuwsgebeurtenissen, elk jaartal geverifieerd met een bron in 'source') is een aparte taak.",
+  "items": [
+    { "id": "e01", "headline": "TODO voorbeeldkop A (geen echte gebeurtenis)", "year": 1965, "source": "TODO" },
+    { "id": "e02", "headline": "TODO voorbeeldkop B (geen echte gebeurtenis)", "year": 1978, "source": "TODO" },
+    { "id": "e03", "headline": "TODO voorbeeldkop C (geen echte gebeurtenis)", "year": 1991, "source": "TODO" },
+    { "id": "e04", "headline": "TODO voorbeeldkop D (geen echte gebeurtenis)", "year": 2004, "source": "TODO" },
+    { "id": "e05", "headline": "TODO voorbeeldkop E (geen echte gebeurtenis)", "year": 2017, "source": "TODO" }
+  ]
+}

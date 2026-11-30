@@ -1,0 +1,35 @@
+# Design: Pakjeskoorts
+
+Werkdocument voor de visuele richting. Dit is nog geen vergrendeld systeem: de wereld (beeldmerk, podium, motief) ligt open. Wat Jordi al heeft goed- of afgekeurd staat hieronder en geldt voor elke volgende versie. Snapshots van eerdere versies staan in `design/tv-beurt-v*`.
+
+## Lat
+- Niveau: een grafisch pakket dat een Nederlandse omroep (Talpa/SBS6) zou kunnen uitzenden, met de afwerking van Apple (Liquid Glass, CarPlay, het macOS-Dock).
+- Energie van een muziekquiz-studio (neon, verzadigde kleurtegels, lichtbundels), maar **nooit** de look, naam, kaarten, logo of het decor van Hitster, 30 Seconds of een bestaand tv-programma.
+
+## Ja (goedgekeurd)
+- Diepe gradiënten met een warme lichtbundel achter de dobbelsteen.
+- Liquid Glass voor de informatielaag (plaat, meter, spelersbalk, naamlabel).
+- Kleur van het toneel per actie, die overvloeit op het moment dat de steen landt (± 0,3 s).
+- Echte 3D-dobbelsteen (three.js).
+- Het worpgetal in een wit vierkantje, als een mini-dobbelsteen.
+- Een dunne lijn boven "… is hierna" voor de hiërarchie.
+- Selfies als avatar, rond, met een grijs monogram (zoals Contacten) als terugval.
+- Korte teksten ("Naar rechts", "Pak er één") en vaste maten: niets verspringt bij een nieuwe worp.
+- Icoon van de actie klein rechtsboven in de plaat, op één lijn met "… gooide".
+- Stapel als ronde meter zoals in CarPlay, alleen het getal.
+- Spelers onderin het midden.
+
+## Nee (afgekeurd)
+- Een vlak kleurveld zonder glas (Sing-letterlijk): "de Apple-look is weg".
+- Een icoontegel midden in een kaart, kaart-met-tegel-titel-lijn-voettekst als geheel.
+- Gekleurde vierkantjes met een letter als spelers ("cheap").
+- Dock-vergroting met opgetilde buren.
+- Superellips-hoeken (`corner-shape`) op glas: breekt de vervaging in Chrome.
+- Bordspel-karton/knipwerk-stijl en de eerste "Apple"-poging (`stijlvoorbeeld.html`).
+- "Ronde 1" + "23 op de stapel" als tekst: te druk.
+
+## Nog open
+- De wereld: beeldmerk "Pakjeskoorts", podium/decor, terugkerend motief, overgangen.
+- Het showpakket: opening, titelkaart per minispel, duel-intro, winnaarsscherm.
+- Eigen wereld per minispel (tijdlijn, omschrijven, …) binnen één show.
+- Kwaliteit van de worp (natuurkunde, materiaal, bewegingsonscherpte).

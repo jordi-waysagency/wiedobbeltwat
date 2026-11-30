@@ -1,0 +1,10 @@
+{
+  "_todo": "TODO: PLACEHOLDER-SET van 5 opdrachten. De echte lijst (minimaal 30, lief en zonder iemand voor gek te zetten) is een aparte taak.",
+  "items": [
+    { "id": "o01", "text": "Doe binnen 2 beurten je beste Sint-imitatie." },
+    { "id": "o02", "text": "Verzin een rijmpje over je rechterbuur." },
+    { "id": "o03", "text": "Geef iemand een oprecht compliment." },
+    { "id": "o04", "text": "Zing het eerste couplet van een Sinterklaasliedje." },
+    { "id": "o05", "text": "Vertel wat jouw allerleukste cadeau ooit was." }
+  ]
+}

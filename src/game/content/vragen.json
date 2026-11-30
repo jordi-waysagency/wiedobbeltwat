@@ -1,0 +1,10 @@
+{
+  "_todo": "TODO: PLACEHOLDER-SET van 5 vragen. De echte lijst (60 vragen, lief en plagerig, nooit kwetsend) is een aparte taak.",
+  "items": [
+    { "id": "q01", "text": "Wie van ons eet stiekem de meeste pepernoten?" },
+    { "id": "q02", "text": "Wie van ons pakt zijn cadeau het snelst uit?" },
+    { "id": "q03", "text": "Wie van ons gelooft nog het meest in Sinterklaas?" },
+    { "id": "q04", "text": "Wie van ons zou het beste Sinterklaasgedicht schrijven?" },
+    { "id": "q05", "text": "Wie van ons valt vanavond als eerste in slaap?" }
+  ]
+}

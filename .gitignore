@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.tsbuildinfo
+design/referenties/
+.DS_Store
+
+# hulpmiddelen van derden en lokale bestanden, niet in de publieke repo
+.claude/skills/
+.claude/settings.local.json
+.hallmark/shots/

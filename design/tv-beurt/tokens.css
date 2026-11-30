@@ -1,0 +1,34 @@
+:root {
+  --space-3xs: 0.125rem; --space-2xs: 0.25rem; --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1rem; --space-lg: 1.5rem; --space-xl: 2.5rem; --space-2xl: 4rem; --space-3xl: 6rem; --space-4xl: 9rem; --gutter-tv: 7.5rem;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  --color-paper: oklch(22% 0.08 22); --color-paper-2: oklch(34% 0.13 26); --color-paper-3: oklch(56% 0.16 42);
+  --color-ink: oklch(98.5% 0.006 70); --color-ink-2: oklch(98.5% 0.006 70 / 0.72); --color-muted: oklch(98.5% 0.006 70 / 0.5); --color-ink-72: oklch(98.5% 0.006 70 / 0.72); --color-ink-60: oklch(98.5% 0.006 70 / 0.6); --color-ink-55: oklch(98.5% 0.006 70 / 0.55); --color-ink-40: oklch(98.5% 0.006 70 / 0.42); --color-ink-16: oklch(98.5% 0.006 70 / 0.16);
+  --color-rule: oklch(98.5% 0.006 70 / 0.18);
+  --color-accent: oklch(88% 0.13 168); --color-accent-ink: oklch(28% 0.06 170); --color-focus: oklch(88% 0.13 168);
+  --font-display: "Albert Sans", ui-sans-serif, sans-serif; --font-body: "Albert Sans", ui-sans-serif, sans-serif; --font-outlier: var(--font-body);
+  --radius-card: 3.5rem; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.035em;
+
+  /* tv-schaal: 1rem = 16px op 1920 breed, schaalt mee op elke tv */
+  --tv-s: 2.5rem; --tv-l: 6rem;
+  --veer: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 15.5%, 0.938 22.1%, 1.017 28.1%, 1.032 32.8%, 1.016 42.4%, 0.999 55.6%, 1);
+
+  /* glas: neutraal, de kleur komt van wat erachter ligt */
+  --glas-vulling: oklch(98% 0.01 60 / 0.10); --glas-rand: oklch(98% 0.01 60 / 0.22); --glas-licht: oklch(99% 0.01 80 / 0.62); --glas-licht-zacht: oklch(99% 0.01 80 / 0.16); --glas-schaduw: oklch(10% 0.04 20 / 0.42);
+  --mono-a: oklch(74% 0.012 265); --mono-b: oklch(58% 0.014 265);
+  --speler-1: oklch(64% 0.14 40); --speler-2: oklch(62% 0.12 150); --speler-3: oklch(62% 0.13 250); --speler-4: oklch(66% 0.14 330); --speler-5: oklch(72% 0.12 85); --speler-6: oklch(60% 0.12 200);
+}
+/* toneel per actie: diep, midden, gloed achter de steen */
+[data-toon="1"] { --color-paper: oklch(22% 0.08 22); --color-paper-2: oklch(36% 0.13 26); --color-paper-3: oklch(56% 0.16 40); }
+[data-toon="2"] { --color-paper: oklch(23% 0.06 50); --color-paper-2: oklch(40% 0.11 60); --color-paper-3: oklch(64% 0.14 74); }
+[data-toon="3"] { --color-paper: oklch(19% 0.06 350); --color-paper-2: oklch(32% 0.12 354); --color-paper-3: oklch(52% 0.16 4); }
+[data-toon="4"] { --color-paper: oklch(22% 0.07 32); --color-paper-2: oklch(37% 0.13 40); --color-paper-3: oklch(58% 0.16 50); }
+[data-toon="5"] { --color-paper: oklch(18% 0.04 172); --color-paper-2: oklch(31% 0.07 166); --color-paper-3: oklch(52% 0.1 156); }
+[data-toon="6"] { --color-paper: oklch(21% 0.07 10); --color-paper-2: oklch(35% 0.14 12); --color-paper-3: oklch(57% 0.17 20); }
