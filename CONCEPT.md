@@ -1,4 +1,4 @@
-# Pakjeskoorts — spelconcept v2 (voorstel)
+# Pak 'm! — spelconcept v2 (voorstel)
 
 ## Het nieuwe uitgangspunt: de kamer doet het werk, de app brengt de spanning
 

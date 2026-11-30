@@ -1,4 +1,4 @@
-# Design: Pakjeskoorts
+# Design: Pak 'm!
 
 Werkdocument voor de visuele richting. Dit is nog geen vergrendeld systeem: de wereld (beeldmerk, podium, motief) ligt open. Wat Jordi al heeft goed- of afgekeurd staat hieronder en geldt voor elke volgende versie. Snapshots van eerdere versies staan in `design/tv-beurt-v*`.
 
@@ -34,7 +34,7 @@ Werkdocument voor de visuele richting. Dit is nog geen vergrendeld systeem: de w
 - "Ronde 1" + "23 op de stapel" als tekst: te druk.
 
 ## Nog open
-- De wereld: beeldmerk "Pakjeskoorts", podium/decor, terugkerend motief, overgangen.
+- De wereld: beeldmerk "Pak 'm!", podium/decor, terugkerend motief, overgangen.
 - Het showpakket: opening, titelkaart per minispel, duel-intro, winnaarsscherm.
 - Eigen wereld per minispel (tijdlijn, omschrijven, …) binnen één show.
 - Kwaliteit van de worp (natuurkunde, materiaal, bewegingsonscherpte).
