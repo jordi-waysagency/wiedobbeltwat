@@ -13,3 +13,7 @@ design/referenties/
 .claude/skills/
 .claude/settings.local.json
 .hallmark/shots/
+
+# stemproeven en gegenereerd geluid op het gratis ElevenLabs-account: niet publiceren
+design/stemproeven/
+public/geluid/
