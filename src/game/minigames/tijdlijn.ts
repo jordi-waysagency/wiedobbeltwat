@@ -8,7 +8,7 @@ import { shuffle } from "../rng";
 import { asObj, type MgResult, type MinigameDef } from "./types";
 
 export const TIJDLIJN = {
-  target: 4, // aantal kaarten in je tijdlijn (inclusief de startkaart) om te winnen
+  target: 5, // kaarten in je tijdlijn om te winnen: de startkaart + 4 goed geplaatste (besluit Jordi 30 nov)
   duelMs: 60_000,
   groupMs: 40_000, // Pietenpauze: 20–40 s
 } as const;

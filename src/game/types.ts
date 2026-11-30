@@ -38,7 +38,12 @@ export interface Settings {
 }
 
 export interface JokerCard { id: string; type: JokerType }
-export interface OpdrachtCard { id: string; textId: string }
+export interface OpdrachtCard {
+  id: string;
+  textId: string;
+  /** Aantal eigen worpen van de houder tot de opdracht stil vervalt. */
+  eigenWorpenOver: number;
+}
 
 export interface Player {
   id: PlayerId;

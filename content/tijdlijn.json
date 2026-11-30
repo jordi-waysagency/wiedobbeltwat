@@ -43,7 +43,7 @@
   },
   {
     "id": "t07",
-    "kop": "Oliecrisis: Nederland houdt autoloze zondagen",
+    "kop": "Oliecrisis: tien autoloze zondagen in Nederland",
     "jaar": 1973,
     "bron": "https://nl.wikipedia.org/wiki/Autovrije_dag",
     "categorie": "nieuws"
@@ -120,10 +120,10 @@
   },
   {
     "id": "t18",
-    "kop": "Tim Berners-Lee zet het web open voor iedereen",
-    "jaar": 1991,
-    "bron": "https://nl.wikipedia.org/wiki/Tim_Berners-Lee",
-    "categorie": "tech"
+    "kop": "Kerstfilm Home Alone met Macaulay Culkin komt uit",
+    "jaar": 1990,
+    "bron": "https://nl.wikipedia.org/wiki/Home_Alone",
+    "categorie": "cultuur"
   },
   {
     "id": "t19",
@@ -155,7 +155,7 @@
   },
   {
     "id": "t23",
-    "kop": "Disneyfilm De Leeuwenkoning komt uit",
+    "kop": "Tekenfilm De Leeuwenkoning van Disney komt uit",
     "jaar": 1994,
     "bron": "https://nl.wikipedia.org/wiki/The_Lion_King_(1994)",
     "categorie": "cultuur"
@@ -309,7 +309,7 @@
   },
   {
     "id": "t45",
-    "kop": "Berichtenapp WhatsApp verschijnt voor de iPhone",
+    "kop": "Berichtenapp WhatsApp komt uit",
     "jaar": 2009,
     "bron": "https://nl.wikipedia.org/wiki/WhatsApp",
     "categorie": "tech"
@@ -358,7 +358,7 @@
   },
   {
     "id": "t52",
-    "kop": "Dafne Schippers wereldkampioen op de 200 meter",
+    "kop": "Dafne Schippers voor het eerst wereldkampioen 200 meter",
     "jaar": 2015,
     "bron": "https://nl.wikipedia.org/wiki/Dafne_Schippers",
     "categorie": "sport"
@@ -393,7 +393,7 @@
   },
   {
     "id": "t57",
-    "kop": "Max Verstappen wordt wereldkampioen Formule 1",
+    "kop": "Max Verstappen voor het eerst wereldkampioen Formule 1",
     "jaar": 2021,
     "bron": "https://nl.wikipedia.org/wiki/Max_Verstappen",
     "categorie": "sport"
@@ -407,7 +407,7 @@
   },
   {
     "id": "t59",
-    "kop": "Femke Bol wereldkampioen op de 400 meter horden",
+    "kop": "Femke Bol voor het eerst wereldkampioen 400 m horden",
     "jaar": 2023,
     "bron": "https://nl.wikipedia.org/wiki/Femke_Broeders-Bol",
     "categorie": "sport"

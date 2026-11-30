@@ -574,6 +574,12 @@ function doRoll(s: GameState, who: PlayerId, ctx: Ctx, opts: { auto: boolean; af
   }
 
   s.rollCount += 1;
+  // Opdrachten verlopen stil: bij de derde eigen worp na het krijgen is de kans voorbij. Niemand wordt afgerekend.
+  const gooier = s.players[who];
+  if (gooier) {
+    for (const o of gooier.opdrachten) o.eigenWorpenOver -= 1;
+    gooier.opdrachten = gooier.opdrachten.filter((o) => o.eigenWorpenOver > 0);
+  }
   s.lastRoll = { seq: s.seq + 1, playerId: who, value, round, at: ctx.now, auto: opts.auto, dubbel, effect, pileAfter: s.pile };
   feed(s, ctx, { kind: "roll", roll: s.lastRoll });
   if (dubbel) {
@@ -625,6 +631,9 @@ export function awardJoker(s: GameState, pid: PlayerId, reason: "dubbel" | "duel
   feed(s, ctx, { kind: "jokerDrawn", playerId: pid, reason });
 }
 
+/** Een opdracht vervalt bij de zoveelste eigen worp van de houder (3 = "binnen 2 beurten" plus speling). */
+export const OPDRACHT_EIGEN_WORPEN = 3;
+
 function assignOpdracht(s: GameState, pid: PlayerId, ctx: Ctx) {
   const p = s.players[pid];
   if (!p) return;
@@ -637,7 +646,7 @@ function assignOpdracht(s: GameState, pid: PlayerId, ctx: Ctx) {
   }
   const textId = options[Math.floor(ctx.rng.next() * options.length)];
   s.used.opdrachten.push(textId);
-  p.opdrachten.push({ id: `o${s.nextId++}`, textId });
+  p.opdrachten.push({ id: `o${s.nextId++}`, textId, eigenWorpenOver: OPDRACHT_EIGEN_WORPEN });
   feed(s, ctx, { kind: "opdrachtGekregen", playerId: pid });
 }
 

@@ -119,6 +119,15 @@ Spelleider (eerste die aanschuift, overdraagbaar) stelt in op zijn telefoon: aan
 - **Pepernoten**: elke gewonnen game levert pepernoten op (duel 3, groepsspel 2). Alleen voor de eer.
 - **Einde**: wekker gaat → het lopende spel wordt afgemaakt → eindscherm: "Tel je pakjes!" (de kamer telt hardop) + de **Spellenkampioen** (meeste pepernoten) met fanfare + de ongeschreven regel: wie veel heeft, deelt een beetje.
 
+### Besluiten op open vragen (Jordi, 30 nov)
+1. Ronde 2 begint in de huidige volgorde; alleen worp 1 draait de volgorde om.
+2. Een Pietenpauze start op de tik van wie aan de beurt is; diens worp volgt daarna vanzelf (blijft één tik).
+3. De tv toont per speler alleen het **aantal** jokers (stipjes bij het icoon), nooit welke.
+4. Tijdlijn: de startkaart telt niet mee; winnen = 4 extra goed geplaatste kaarten.
+5. Spelleider 30 s offline → het spelleiderschap gaat naar iemand die online is.
+6. Opdrachten verlopen stil bij de derde eigen worp van de houder na het krijgen; geen melding, geen straf.
+7. Schild en Doorschuiven werken automatisch alleen tegen een duel; bij gewone acties toont de tv ze en regelt de kamer het.
+
 ### Spelleider-menu (altijd bereikbaar op de telefoon van de spelleider)
 - **Laatste worp ongedaan maken** (server bewaart snapshots).
 - **Stapel corrigeren** +1/−1 (nooit onder 0).

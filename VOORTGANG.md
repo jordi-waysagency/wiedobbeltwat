@@ -4,6 +4,24 @@ Nieuwste bovenaan.
 
 ---
 
+## 2026-11-30 (ma, avond) — Live, gecontroleerd, besluiten verwerkt
+
+### Wat er af is
+- **Online**: https://pakjeskoorts.jordi-2ff.workers.dev (Cloudflare-account jordi@waysagency.nl). De smoke-test liep tegen de live server: meedoen, gooien, selfie-upload met weigering van een andere speler (401), een verkeerd type (415) en een te groot bestand (413), geen geheimen in de tv-state, de wachtvlag via een DO-alarm, foto verwijderen, opnieuw verbinden, een verkeerd token.
+- **Build en alle tests zelf gedraaid** (niet alleen het verslag van de agent).
+- **Besluiten van Jordi op de 7 open vragen**: zie CLAUDE.md → "Besluiten op open vragen". Twee zijn in de code aangepast:
+  - Tijdlijn: winnen = startkaart + 4 (`target: 5`).
+  - Opdrachten verlopen stil bij de derde eigen worp van de houder (`eigenWorpenOver`). Test: `test/besluiten.test.ts`.
+- **Speelmateriaal** in `content/`: 200 woorden, 60 "Wie van ons"-vragen en 30 opdrachten. De 60 tijdlijngebeurtenissen met bron lopen nog (een agent verifieert elk jaartal). Nog niet gekoppeld aan `src/game/content/`.
+- **Liquid Glass**: de engine van liquidglass.dev (MIT) staat in `src/vendor/liquidglass/` en wordt in het ontwerp gebruikt voor de spelersbalk en de plaat.
+- **Ontwerp tv-beurtscherm**: `design/tv-beurt/` (snapshots v5 en v6). Wat Jordi goed- en afkeurde staat in `DESIGN.md`.
+
+### Wat nog niet werkt
+- De tv- en telefoonschermen in de app zijn nog kale placeholders. Die komen als volgende stap: eenvoudig en net voor de test van woensdag, het showpakket op donderdag en vrijdag.
+- Het definitieve speelmateriaal is nog niet in de spelmotor geladen.
+
+---
+
 ## 2026-11-30 (ma) — Stap 1: spelverloop server-side + bot-test
 
 ### Wat er af is
